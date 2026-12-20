@@ -3081,6 +3081,111 @@ html.is-gift .footer__actions {
 }
 
 /* --------------------------------------------------------------------------
+   访问模式：门页（没带专属链接、也没有编辑口令）与编辑口令校验中
+   -------------------------------------------------------------------------- */
+
+.gate {
+  display: none;
+}
+
+html.is-gate body {
+  overflow: hidden;
+}
+
+/* 门页只留飘雪与这一屏，正页内容一律不显示 */
+html.is-gate body > *:not(.gate):not(#snowCanvas):not(script) {
+  display: none !important;
+}
+
+html.is-gate .gate {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 40px 24px;
+  background:
+    radial-gradient(60% 50% at 50% 18%, rgba(226, 178, 110, 0.1), transparent 70%),
+    radial-gradient(70% 55% at 50% 100%, rgba(143, 39, 44, 0.22), transparent 72%);
+}
+
+/* 编辑口令校验的那一瞬间先不显示内容，避免编辑界面闪给不该看的人 */
+html.is-pending body > *:not(#snowCanvas):not(script) {
+  display: none !important;
+}
+
+.gate__inner {
+  width: min(100%, 430px);
+  text-align: center;
+}
+
+.gate__eyebrow {
+  margin: 0 0 26px;
+  color: rgba(226, 178, 110, 0.66);
+  font-size: 10.5px;
+  letter-spacing: 0.34em;
+}
+
+.gate__seal {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 30px;
+  border: 1px solid rgba(248, 223, 178, 0.55);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #e06a5a 0%, #c9463d 42%, #8f272c 100%);
+  box-shadow:
+    0 0 0 7px rgba(201, 70, 61, 0.12),
+    0 0 0 8px rgba(226, 178, 110, 0.22),
+    0 18px 34px rgba(0, 0, 0, 0.45),
+    inset 0 2px 5px rgba(255, 255, 255, 0.22),
+    inset 0 -6px 12px rgba(60, 10, 12, 0.42);
+  color: #fbe9c8;
+  font-family: var(--font-display);
+  font-size: 27px;
+  line-height: 1;
+}
+
+.gate__title {
+  margin: 0 0 20px;
+  color: #fbf4e8;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 6.4vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.gate__title .nowrap {
+  display: inline-block;
+}
+
+.gate__text {
+  margin: 0 auto 16px;
+  max-width: 22em;
+  color: rgba(243, 233, 216, 0.74);
+  font-size: 15px;
+  line-height: 1.95;
+  text-wrap: balance;
+}
+
+.gate__hint {
+  margin: 0 auto;
+  max-width: 24em;
+  padding-top: 16px;
+  border-top: 1px solid rgba(226, 178, 110, 0.18);
+  color: rgba(226, 178, 110, 0.72);
+  font-size: 13px;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+}
+
+/* --------------------------------------------------------------------------
    弹窗 · 礼券
    -------------------------------------------------------------------------- */
 
@@ -3629,6 +3734,10 @@ dialog.modal[open] {
   line-height: 1.6;
   letter-spacing: 0.04em;
   text-wrap: balance;
+}
+
+.qr-tip .nowrap {
+  white-space: nowrap;
 }
 
 /* --------------------------------------------------------------------------

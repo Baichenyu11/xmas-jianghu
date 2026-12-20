@@ -637,10 +637,35 @@
 
   let profile = normalizeProfile(Object.assign({}, DEFAULTS, readJSON(STORAGE.profile) || {}));
 
+  /* ========================================================================
+     访问模式：gift（收到专属链接的人）/ editor（寄信人，带编辑口令）/ gate（其余人）
+     源码里只放口令的 SHA-256，不放明文，光看页面源码猜不出口令
+     ======================================================================== */
+
+  const EDIT_KEY_HASH = 'b581a4c5245399489bd443f52b3b77a7d16e8941986434a8404583f8c59ee6e9';
+
+  function sha256Hex(text) {
+    try {
+      if (!window.crypto || !window.crypto.subtle) return Promise.resolve('');
+      return window.crypto.subtle
+        .digest('SHA-256', new TextEncoder().encode(text))
+        .then((buffer) => {
+          let hex = '';
+          new Uint8Array(buffer).forEach((byte) => { hex += byte.toString(16).padStart(2, '0'); });
+          return hex;
+        })
+        .catch(() => '');
+    } catch (err) {
+      return Promise.resolve('');
+    }
+  }
+
   // 支持专属链接：?d=...（携带完整定制内容），以及 ?to=小名&from=我的名字 这类简短参数
   let giftLinkApplied = false;
+  let editKey = '';
   try {
     const params = new URLSearchParams(window.location.search);
+    editKey = params.get('edit') || '';
     if (params.has('d')) {
       const rawToken = params.get('d');
       const shared = decodeProfile(rawToken);
@@ -665,11 +690,32 @@
     /* ignore */
   }
 
-  // 专属链接生效时，整页隐藏「为她定制」入口：这是送出去的一份礼物，不该出现编辑按钮
-  document.documentElement.classList.toggle('is-gift', giftLinkApplied);
-  if (giftLinkApplied) {
+  let accessMode = 'gate';
+  const rootEl = document.documentElement;
+
+  function applyAccessMode(nextMode) {
+    accessMode = nextMode;
+    rootEl.classList.toggle('is-gift', accessMode === 'gift');
+    rootEl.classList.toggle('is-editor', accessMode === 'editor');
+    rootEl.classList.toggle('is-gate', accessMode === 'gate');
+    rootEl.classList.remove('is-pending');
+    // 专属链接（gift）下整页不出现任何编辑入口；只有寄信人的编辑模式才显示
     const giftButtons = [$('#customizeBtn'), $('#customizeBtnFooter')];
-    giftButtons.forEach((btn) => { if (btn) btn.setAttribute('hidden', ''); });
+    giftButtons.forEach((btn) => {
+      if (!btn) return;
+      if (accessMode === 'editor') btn.removeAttribute('hidden');
+      else btn.setAttribute('hidden', '');
+    });
+    if (accessMode === 'gate') {
+      document.title = '雪夜奇遇 · 江湖雪夜';
+      document.body.classList.add('is-locked');
+    }
+  }
+
+  function resolveAccessMode() {
+    if (giftLinkApplied) return Promise.resolve('gift');
+    if (!editKey) return Promise.resolve('gate');
+    return sha256Hex(editKey).then((hex) => (hex && hex === EDIT_KEY_HASH ? 'editor' : 'gate'));
   }
 
   function buildShareLink(data) {
@@ -2736,5 +2782,10 @@
     initObservers();
   }
 
-  init();
+  // 先判定访问模式：门页不初始化正页内容，专属链接与编辑模式才进入完整站点
+  resolveAccessMode().then((nextMode) => {
+    applyAccessMode(nextMode);
+    if (nextMode === 'gate') return;
+    init();
+  });
 })();

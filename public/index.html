@@ -4,19 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="一份为她准备的圣诞江湖惊喜：雪夜、奇遇签、圣诞礼匣、一封心笺，还有一张可以带走的专属贺卡。">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="theme-color" content="#06111c">
-  <title>圣诞奇遇 · 江湖雪夜</title>
+  <title>雪夜奇遇 · 江湖雪夜</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
   <script>
-    document.documentElement.classList.add('js');
-    // 通过专属链接（?d= 或 ?to= 等）打开时，先隐藏「为她定制」入口，避免收礼人看到编辑按钮
-    try {
-      var giftParams = new URLSearchParams(window.location.search);
-      if (['d', 'to', 'from', 'place', 'quote'].some(function (k) { return giftParams.has(k); })) {
-        document.documentElement.classList.add('is-gift');
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      // 访问模式预判，避免首屏闪烁：
+      // - 带专属参数（?d= 或 ?to=…）：先按礼物模式隐藏编辑入口
+      // - 带编辑口令（?edit=…）：先藏起内容，等主脚本校验通过再展示编辑模式
+      // - 什么参数都没有：直接进「门页」，只给一句安静的提示，不展示正页
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var hasGift = ['d', 'to', 'from', 'place', 'quote'].some(function (key) {
+          var value = params.get(key);
+          return !!(value && value.trim());
+        });
+        if (hasGift) root.classList.add('is-gift');
+        else if (params.get('edit')) root.classList.add('is-pending');
+        else root.classList.add('is-gate');
+      } catch (err) {
+        root.classList.add('is-gate');
       }
-    } catch (e) { /* ignore */ }
+    })();
   </script>
 </head>
 <body class="is-locked">
@@ -627,11 +640,22 @@
         <button class="btn btn--gold" id="downloadQr" type="button">保存二维码图片</button>
         <button class="btn btn--ghost" id="copyQrLink" type="button">复制专属链接</button>
       </div>
-      <p class="qr-tip">二维码里装着你的定制内容，没有编辑入口，扫开就是完整礼物</p>
+      <p class="qr-tip">二维码里装着你的定制内容，<span class="nowrap">没有编辑入口</span>，扫开就是完整礼物</p>
     </div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 门页：既没有专属链接、也没有编辑口令时，只显示这一屏 -->
+  <section class="gate" id="gate" aria-labelledby="gateTitle">
+    <div class="gate__inner">
+      <p class="gate__eyebrow">A LETTER IN THE SNOW</p>
+      <div class="gate__seal" aria-hidden="true"><span>封</span></div>
+      <h1 class="gate__title" id="gateTitle"><span class="nowrap">这封信，</span><br><span class="nowrap">只寄给一个人</span></h1>
+      <p class="gate__text">没有那片专属的雪花引路，<br>这里只有一场安静的夜雪。</p>
+      <p class="gate__hint">如果你收到了那封雪夜来信，<br>请用收到的那条链接或二维码打开。</p>
+    </div>
+  </section>
 
   <script src="qrcode.js" defer></script>
   <script src="main.js" defer></script>
