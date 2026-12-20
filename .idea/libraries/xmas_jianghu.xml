@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="xmas-jianghu">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/xmas-jianghu.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
