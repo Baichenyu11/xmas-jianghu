@@ -553,7 +553,7 @@
       </button>
       <p class="drawer__eyebrow">PERSONALIZE</p>
       <h2 id="drawerTitle">把这份惊喜，<br>写成你们的样子。</h2>
-      <p class="drawer__desc">填写的称呼、署名与信件只会保存在当前浏览器，不会上传到任何地方。写好后点「复制专属链接」，就能把定制内容一起发给她。</p>
+      <p class="drawer__desc">填写的称呼、署名与信件只会保存在当前浏览器，不会上传到任何地方。写好后点「复制专属链接」或「生成二维码」，就能把定制内容一起发给她。</p>
 
       <form id="customForm" novalidate>
         <label class="field">
@@ -581,6 +581,7 @@
         <div class="drawer__actions">
           <button class="btn btn--gold" type="submit">保存并装点惊喜</button>
           <button class="btn btn--ghost-dark" id="copyLinkBtn" type="button">复制专属链接</button>
+          <button class="btn btn--ghost-dark" id="qrCodeBtn" type="button">生成二维码</button>
           <button class="btn btn--text" id="resetCustom" type="button">恢复默认</button>
         </div>
       </form>
@@ -606,8 +607,33 @@
     </div>
   </dialog>
 
+  <!-- 二维码弹窗 -->
+  <dialog class="modal qr-modal" id="qrModal" aria-labelledby="qrModalTitle">
+    <div class="qr-modal__inner">
+      <button class="modal__close qr-modal__close" type="button" data-close-dialog aria-label="关闭二维码">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <p class="qr-modal__eyebrow">SCAN TO OPEN</p>
+      <h3 id="qrModalTitle">扫一扫，查收这份雪夜惊喜</h3>
+      <div class="qr-paper">
+        <div class="qr-code" id="qrCode" role="img" aria-label="专属链接二维码"></div>
+        <p class="qr-paper__caption">
+          <span id="qrCaptionTo">致 · 小玉晗</span>
+          <span id="qrCaptionFrom">小瑾宸 留</span>
+        </p>
+      </div>
+      <p class="qr-hint" id="qrHint">用手机相机或微信扫一扫，就能直接打开这份只属于她的惊喜。</p>
+      <div class="qr-actions">
+        <button class="btn btn--gold" id="downloadQr" type="button">保存二维码图片</button>
+        <button class="btn btn--ghost" id="copyQrLink" type="button">复制专属链接</button>
+      </div>
+      <p class="qr-tip">二维码里装着你的定制内容，没有编辑入口，扫开就是完整礼物</p>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="qrcode.js" defer></script>
   <script src="main.js" defer></script>
 </body>
 </html>

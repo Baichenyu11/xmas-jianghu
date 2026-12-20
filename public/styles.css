@@ -3516,6 +3516,122 @@ dialog.modal[open] {
 }
 
 /* --------------------------------------------------------------------------
+   二维码弹窗
+   -------------------------------------------------------------------------- */
+
+.qr-modal {
+  width: min(94vw, 440px);
+  max-height: 94svh;
+  overflow-y: auto;
+  border-radius: 22px;
+}
+
+.qr-modal__inner {
+  position: relative;
+  padding: 26px 24px 18px;
+  border: 1px solid rgba(226, 178, 110, 0.22);
+  border-radius: 22px;
+  background: linear-gradient(180deg, #102a3c 0%, #081824 100%);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.62);
+  color: #f3e9d8;
+  text-align: center;
+}
+
+.qr-modal__close {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f3e9d8;
+}
+
+.qr-modal__close:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.qr-modal__eyebrow {
+  margin: 0 0 6px;
+  color: rgba(226, 178, 110, 0.72);
+  font-size: 10.5px;
+  letter-spacing: 0.32em;
+}
+
+.qr-modal h3 {
+  padding: 0 34px;
+  color: #fbf4e8;
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-wrap: balance;
+}
+
+.qr-paper {
+  width: min(100%, 300px);
+  margin: 16px auto 12px;
+  padding: 12px 12px 10px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(226, 178, 110, 0.4);
+}
+
+.qr-code {
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ffffff;
+  line-height: 0;
+}
+
+.qr-code svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.qr-paper__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 2px 0;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(120, 86, 48, 0.3);
+  color: #5c4632;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+}
+
+.qr-hint {
+  margin: 0 auto 14px;
+  max-width: 304px;
+  color: rgba(243, 233, 216, 0.62);
+  font-size: 12.5px;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+.qr-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.qr-actions .btn {
+  min-height: 46px;
+  padding: 0 22px;
+  font-size: 14px;
+}
+
+.qr-tip {
+  margin-top: 12px;
+  color: rgba(243, 233, 216, 0.42);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+}
+
+/* --------------------------------------------------------------------------
    轻提示
    -------------------------------------------------------------------------- */
 
@@ -3747,6 +3863,24 @@ dialog.modal[open] {
 @media (max-width: 720px) {
   .container {
     width: min(var(--container), 100% - 36px);
+  }
+
+  .qr-modal__inner {
+    padding: 26px 16px 18px;
+  }
+
+  .qr-modal h3 {
+    padding: 0 30px;
+    font-size: 22px;
+  }
+
+  .qr-paper {
+    width: min(100%, 286px);
+    padding: 11px 11px 9px;
+  }
+
+  .qr-actions .btn {
+    flex: 1 1 100%;
   }
 
   .section--scenes {
@@ -4248,4 +4382,75 @@ dialog.modal[open] {
   .letter-paper {
     transform: none;
   }
+}
+
+/* 矮屏（如 1366×768 笔记本）上收紧二维码弹窗，尽量一屏放下不用滚动 */
+@media (max-height: 700px) {
+  .qr-modal__inner {
+    padding: 20px 20px 14px;
+  }
+
+  .qr-modal__eyebrow {
+    display: none;
+  }
+
+  .qr-paper {
+    width: min(100%, 248px);
+    margin: 12px auto 10px;
+  }
+}
+
+/* 码点较密时：点二维码可放大，方便对方拿手机对着屏幕扫 */
+.qr-modal.is-dense .qr-code {
+  cursor: zoom-in;
+}
+
+.qr-modal.is-zoom {
+  width: min(96vw, 700px);
+}
+
+.qr-modal.is-zoom .qr-modal__inner {
+  padding: 16px;
+  background: #ffffff;
+  border-color: rgba(226, 178, 110, 0.6);
+}
+
+/* 放大时关闭按钮挪到弹窗外，别挡住二维码的定位角 */
+.qr-modal.is-zoom .qr-modal__close {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 20;
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(8, 24, 36, 0.72);
+  color: #fbf4e8;
+}
+
+.qr-modal.is-zoom .qr-modal__close:hover {
+  background: rgba(8, 24, 36, 0.92);
+}
+
+.qr-modal.is-zoom .qr-modal__eyebrow,
+.qr-modal.is-zoom h3,
+.qr-modal.is-zoom .qr-hint,
+.qr-modal.is-zoom .qr-actions,
+.qr-modal.is-zoom .qr-tip {
+  display: none;
+}
+
+.qr-modal.is-zoom .qr-paper {
+  width: min(86vmin, 600px);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.qr-modal.is-zoom .qr-paper__caption {
+  display: none;
+}
+
+.qr-modal.is-zoom .qr-code {
+  cursor: zoom-out;
 }

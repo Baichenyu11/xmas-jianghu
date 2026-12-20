@@ -359,8 +359,251 @@
     };
   }
 
+  const DEFAULT_PROFILE = normalizeProfile(DEFAULTS);
+
+  /* ------------------------------------------------------------------------
+     迷你 raw DEFLATE：专属链接里大部分是中文长文本，先压缩再 base64url，
+     链接能短掉四分之一，二维码也随之更疏朗、更好扫。
+     编码只输出 fixed Huffman 块（LZ77 + lazy 匹配）；解码支持 stored / fixed 块。
+     ------------------------------------------------------------------------ */
+  const LEN_BASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+  const LEN_EXTRA = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  const DIST_BASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+  const DIST_EXTRA = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+
+  function reverseBits(code, len) {
+    let r = 0;
+    for (let i = 0; i < len; i++) r = (r << 1) | ((code >>> i) & 1);
+    return r;
+  }
+
+  function deflateRaw(data) {
+    const n = data.length;
+    const out = [];
+    let acc = 0;
+    let nbits = 0;
+
+    function putBits(value, count) {
+      acc |= value << nbits;
+      nbits += count;
+      while (nbits >= 8) {
+        out.push(acc & 0xff);
+        acc >>>= 8;
+        nbits -= 8;
+      }
+    }
+
+    function putLitSym(sym) {
+      if (sym <= 143) putBits(reverseBits(0x30 + sym, 8), 8);
+      else putBits(reverseBits(0x190 + sym - 144, 9), 9);
+    }
+
+    function putLenSym(sym) {
+      if (sym <= 279) putBits(reverseBits(sym - 256, 7), 7);
+      else putBits(reverseBits(0xc0 + sym - 280, 8), 8);
+    }
+
+    function putMatch(len, dist) {
+      let li = 0;
+      if (len === 258) {
+        li = LEN_BASE.length - 1;
+      } else {
+        for (let k = 1; k < LEN_BASE.length - 1 && LEN_BASE[k] <= len; k++) li = k;
+      }
+      putLenSym(257 + li);
+      if (LEN_EXTRA[li]) putBits(len - LEN_BASE[li], LEN_EXTRA[li]);
+
+      let di = DIST_BASE.length - 1;
+      for (let k = 0; k < DIST_BASE.length; k++) {
+        if (dist < DIST_BASE[k]) { di = k - 1; break; }
+      }
+      putBits(reverseBits(di, 5), 5);
+      if (DIST_EXTRA[di]) putBits(dist - DIST_BASE[di], DIST_EXTRA[di]);
+    }
+
+    putBits(1, 1); // BFINAL
+    putBits(1, 2); // BTYPE = 01（fixed Huffman）
+
+    const HASH_BITS = 15;
+    const HASH_SIZE = 1 << HASH_BITS;
+    const MAX_CHAIN = 48;
+    const head = new Int32Array(HASH_SIZE).fill(-1);
+    const prev = new Int32Array(n).fill(-1);
+
+    function hashAt(pos) {
+      const h = Math.imul(data[pos], 0x1e35a7bd) ^ Math.imul(data[pos + 1], 0x2c1b3c6d) ^ Math.imul(data[pos + 2], 0x297a2d39);
+      return (h >>> (32 - HASH_BITS)) & (HASH_SIZE - 1);
+    }
+
+    function insert(pos) {
+      if (pos + 3 > n) return;
+      const h = hashAt(pos);
+      prev[pos] = head[h];
+      head[h] = pos;
+    }
+
+    function findMatch(pos) {
+      let bestLen = 0;
+      let bestDist = 0;
+      if (pos + 3 > n) return { len: 0, dist: 0 };
+      const maxLen = Math.min(258, n - pos);
+      let cand = head[hashAt(pos)];
+      let chain = MAX_CHAIN;
+      while (cand >= 0 && chain > 0) {
+        const dist = pos - cand;
+        if (dist > 32768) break;
+        if (data[cand + bestLen] === data[pos + bestLen]) {
+          let len = 0;
+          while (len < maxLen && data[cand + len] === data[pos + len]) len++;
+          if (len > bestLen) {
+            bestLen = len;
+            bestDist = dist;
+            if (len >= maxLen) break;
+          }
+        }
+        cand = prev[cand];
+        chain--;
+      }
+      return { len: bestLen, dist: bestDist };
+    }
+
+    let i = 0;
+    while (i < n) {
+      const m1 = findMatch(i);
+      if (m1.len >= 3) {
+        insert(i);
+        const m2 = i + 1 < n ? findMatch(i + 1) : { len: 0, dist: 0 };
+        if (m2.len > m1.len) {
+          putLitSym(data[i]);
+          i++;
+          continue;
+        }
+        putMatch(m1.len, m1.dist);
+        for (let k = 1; k < m1.len; k++) insert(i + k);
+        i += m1.len;
+      } else {
+        insert(i);
+        putLitSym(data[i]);
+        i++;
+      }
+    }
+
+    putLenSym(256);
+    if (nbits > 0) out.push(acc & 0xff);
+    return Uint8Array.from(out);
+  }
+
+  function inflateRaw(src) {
+    let bytePos = 0;
+    let bitPos = 0;
+
+    function readBit() {
+      const b = (src[bytePos] >>> bitPos) & 1;
+      bitPos++;
+      if (bitPos === 8) { bitPos = 0; bytePos++; }
+      return b;
+    }
+
+    function readBits(count) {
+      let v = 0;
+      for (let i = 0; i < count; i++) v |= readBit() << i;
+      return v;
+    }
+
+    function decodeLit() {
+      let code = 0;
+      for (let len = 1; len <= 9; len++) {
+        code = (code << 1) | readBit();
+        if (len === 7) {
+          if (code <= 0x17) return 256 + code;
+        } else if (len === 8) {
+          if (code >= 0x30 && code <= 0xbf) return code - 0x30;
+          if (code >= 0xc0 && code <= 0xc7) return 280 + (code - 0xc0);
+        } else if (code >= 0x190) {
+          return 144 + (code - 0x190);
+        }
+      }
+      throw new Error('bad huffman code');
+    }
+
+    const out = [];
+    let bfinal = 0;
+    do {
+      bfinal = readBit();
+      const btype = readBits(2);
+      if (btype === 0) {
+        if (bitPos > 0) { bitPos = 0; bytePos++; }
+        const len = src[bytePos] | (src[bytePos + 1] << 8);
+        const nlen = src[bytePos + 2] | (src[bytePos + 3] << 8);
+        if ((len ^ 0xffff) !== nlen) throw new Error('bad stored block');
+        bytePos += 4;
+        for (let k = 0; k < len; k++) out.push(src[bytePos++]);
+      } else if (btype === 1) {
+        for (;;) {
+          const sym = decodeLit();
+          if (sym < 256) {
+            out.push(sym);
+            continue;
+          }
+          if (sym === 256) break;
+          const li = sym - 257;
+          const len = LEN_BASE[li] + readBits(LEN_EXTRA[li]);
+          let dcode = 0;
+          for (let k = 0; k < 5; k++) dcode = (dcode << 1) | readBit();
+          const dist = DIST_BASE[dcode] + readBits(DIST_EXTRA[dcode]);
+          const start = out.length - dist;
+          if (start < 0) throw new Error('bad distance');
+          for (let k = 0; k < len; k++) out.push(out[start + k]);
+          if (out.length > 1048576) throw new Error('too large');
+        }
+      } else {
+        throw new Error('bad block type');
+      }
+    } while (!bfinal);
+    return Uint8Array.from(out);
+  }
+
+  function bytesToBase64Url(bytes) {
+    let binary = '';
+    bytes.forEach((byte) => {
+      binary += String.fromCharCode(byte);
+    });
+    return window.btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function base64UrlToBytes(token) {
+    const base64 = token.replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+    const binary = window.atob(padded);
+    return Uint8Array.from(binary, (char) => char.charCodeAt(0));
+  }
+
+  // 与站点默认内容完全一致时，用一个极短令牌（g = gift）：链接和二维码都会非常干净
+  // 旧版令牌都是 JSON 的 base64，必以 eyJ 开头，不会和它冲突
+  const SHORT_TOKEN = 'g';
+
+  // 中文一字在 UTF-8 里要 3 个字节，在 UTF-16 里只要 2 个：压缩前先换成 UTF-16LE 更省
+  function utf16Bytes(text) {
+    const bytes = new Uint8Array(text.length * 2);
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i);
+      bytes[i * 2] = code & 0xff;
+      bytes[i * 2 + 1] = code >>> 8;
+    }
+    return bytes;
+  }
+
+  function stringFromUtf16(bytes) {
+    let out = '';
+    for (let i = 0; i + 1 < bytes.length; i += 2) {
+      out += String.fromCharCode(bytes[i] | (bytes[i + 1] << 8));
+    }
+    return out;
+  }
+
   function encodeProfile(data) {
     try {
+      if (JSON.stringify(data) === JSON.stringify(DEFAULT_PROFILE)) return SHORT_TOKEN;
       const json = JSON.stringify({
         v: 1,
         to: data.to,
@@ -369,12 +612,9 @@
         letter: data.letter,
         quote: data.quote
       });
-      const bytes = new TextEncoder().encode(json);
-      let binary = '';
-      bytes.forEach((byte) => {
-        binary += String.fromCharCode(byte);
-      });
-      return window.btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const plain = bytesToBase64Url(new TextEncoder().encode(json));
+      const packed = bytesToBase64Url(deflateRaw(utf16Bytes(json)));
+      return packed.length + 2 < plain.length ? 'z.' + packed : plain;
     } catch (err) {
       return '';
     }
@@ -383,11 +623,12 @@
   function decodeProfile(token) {
     try {
       if (!token || typeof token !== 'string') return null;
-      const base64 = token.replace(/-/g, '+').replace(/_/g, '/');
-      const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
-      const binary = window.atob(padded);
-      const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
-      const data = JSON.parse(new TextDecoder().decode(bytes));
+      if (token === SHORT_TOKEN) return { v: 1 };
+      const bytes = base64UrlToBytes(token.indexOf('z.') === 0 ? token.slice(2) : token);
+      const json = token.indexOf('z.') === 0
+        ? stringFromUtf16(inflateRaw(bytes))
+        : new TextDecoder().decode(bytes);
+      const data = JSON.parse(json);
       return data && typeof data === 'object' ? data : null;
     } catch (err) {
       return null;
@@ -401,9 +642,13 @@
   try {
     const params = new URLSearchParams(window.location.search);
     if (params.has('d')) {
-      const shared = decodeProfile(params.get('d'));
+      const rawToken = params.get('d');
+      const shared = decodeProfile(rawToken);
       if (shared) {
-        profile = normalizeProfile(Object.assign({}, profile, shared));
+        // 极短令牌代表「站点默认内容 + 专属模式」，不受本机缓存影响
+        profile = rawToken === SHORT_TOKEN
+          ? normalizeProfile(DEFAULTS)
+          : normalizeProfile(Object.assign({}, profile, shared));
         giftLinkApplied = true;
       }
     }
@@ -2190,18 +2435,35 @@
     }
   });
 
+  function readFormProfile() {
+    return normalizeProfile({
+      to: fieldTo ? fieldTo.value : '',
+      from: fieldFrom ? fieldFrom.value : '',
+      place: fieldPlace ? fieldPlace.value : '',
+      letter: fieldLetter ? fieldLetter.value : '',
+      quote: fieldQuote ? fieldQuote.value : ''
+    });
+  }
+
+  // 把面板里写好的内容存进本地并立刻生效
+  function commitFormProfile() {
+    profile = readFormProfile();
+    writeJSON(STORAGE.profile, profile);
+    applyProfile();
+  }
+
+  function copyText(text, onDone, onFail) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(onDone).catch(onFail);
+    } else {
+      onFail();
+    }
+  }
+
   if (customForm) {
     customForm.addEventListener('submit', (event) => {
       event.preventDefault();
-      profile = normalizeProfile({
-        to: fieldTo ? fieldTo.value : '',
-        from: fieldFrom ? fieldFrom.value : '',
-        place: fieldPlace ? fieldPlace.value : '',
-        letter: fieldLetter ? fieldLetter.value : '',
-        quote: fieldQuote ? fieldQuote.value : ''
-      });
-      writeJSON(STORAGE.profile, profile);
-      applyProfile();
+      commitFormProfile();
       closeDrawer();
       showToast('已重新装点好这份惊喜');
     });
@@ -2221,28 +2483,159 @@
   const copyLinkBtn = $('#copyLinkBtn');
   if (copyLinkBtn) {
     copyLinkBtn.addEventListener('click', () => {
-      profile = normalizeProfile({
-        to: fieldTo ? fieldTo.value : '',
-        from: fieldFrom ? fieldFrom.value : '',
-        place: fieldPlace ? fieldPlace.value : '',
-        letter: fieldLetter ? fieldLetter.value : '',
-        quote: fieldQuote ? fieldQuote.value : ''
-      });
-      writeJSON(STORAGE.profile, profile);
-      applyProfile();
+      commitFormProfile();
       const link = buildShareLink(profile);
       const fallback = () => {
         closeDrawer();
         window.prompt('复制下面的专属链接发给她：', link);
       };
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard.writeText(link).then(() => {
-          closeDrawer();
-          showToast('专属链接已复制，发给她就能带着你的定制打开');
-        }).catch(fallback);
-      } else {
-        fallback();
+      copyText(link, () => {
+        closeDrawer();
+        showToast('专属链接已复制，发给她就能带着你的定制打开');
+      }, fallback);
+    });
+  }
+
+  /* ========================================================================
+     专属二维码：把专属链接画成二维码，扫一扫直接打开
+     ======================================================================== */
+
+  const qrModal = $('#qrModal');
+  const qrCodeEl = $('#qrCode');
+  const qrHintEl = $('#qrHint');
+  let qrPayload = null;
+
+  function buildQrMatrix(text) {
+    if (typeof window.qrcode !== 'function') return null;
+    try {
+      // 识别等级 L：内容较多时版本更低、模块更大，屏幕扫描更稳
+      const qr = window.qrcode(0, 'L');
+      qr.addData(text, 'Byte');
+      qr.make();
+      const count = qr.getModuleCount();
+      const modules = [];
+      for (let r = 0; r < count; r++) {
+        const row = new Uint8Array(count);
+        for (let c = 0; c < count; c++) row[c] = qr.isDark(r, c) ? 1 : 0;
+        modules.push(row);
       }
+      return { count, modules };
+    } catch (err) {
+      return null;
+    }
+  }
+
+  const QR_QUIET = 4;
+  const QR_DARK = '#0b1220';
+  const QR_LIGHT = '#ffffff';
+
+  function qrSvgMarkup(qr) {
+    const size = qr.count + QR_QUIET * 2;
+    let d = '';
+    for (let r = 0; r < qr.count; r++) {
+      let c = 0;
+      while (c < qr.count) {
+        if (!qr.modules[r][c]) { c++; continue; }
+        let run = 1;
+        while (c + run < qr.count && qr.modules[r][c + run]) run++;
+        d += 'M' + (c + QR_QUIET) + ' ' + (r + QR_QUIET) + 'h' + run + 'v1h-' + run + 'z';
+        c += run;
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges" focusable="false" aria-hidden="true">' +
+      '<rect width="' + size + '" height="' + size + '" fill="' + QR_LIGHT + '"/>' +
+      '<path d="' + d + '" fill="' + QR_DARK + '"/></svg>';
+  }
+
+  function drawQrCanvas(qr, scale) {
+    const size = qr.count + QR_QUIET * 2;
+    const canvas = document.createElement('canvas');
+    canvas.width = size * scale;
+    canvas.height = size * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = QR_LIGHT;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = QR_DARK;
+    for (let r = 0; r < qr.count; r++) {
+      for (let c = 0; c < qr.count; c++) {
+        if (qr.modules[r][c]) ctx.fillRect((c + QR_QUIET) * scale, (r + QR_QUIET) * scale, scale, scale);
+      }
+    }
+    return canvas;
+  }
+
+  function openQrModal() {
+    if (!qrModal) return;
+    const link = buildShareLink(profile);
+    const qr = buildQrMatrix(link);
+    if (!qr) {
+      showToast('内容有点长，二维码没生成出来，先用「复制专属链接」发给她吧');
+      return;
+    }
+    qrPayload = { link, qr };
+    qrModal.classList.remove('is-zoom');
+    // 码点较密时允许点一下二维码放大，方便对方用相机直接对着屏幕扫
+    qrModal.classList.toggle('is-dense', qr.count >= 89);
+    if (qrCodeEl) qrCodeEl.innerHTML = qrSvgMarkup(qr);
+    const toEl = $('#qrCaptionTo');
+    const fromEl = $('#qrCaptionFrom');
+    if (toEl) toEl.textContent = '致 · ' + profile.to;
+    if (fromEl) fromEl.textContent = profile.from + ' 留';
+    if (qrHintEl) {
+      qrHintEl.textContent = qr.count >= 89
+        ? '内容写得比较满，码点略密：点一下二维码可以放大来扫；也可以点「保存二维码图片」发给她，在微信里长按识别。'
+        : '用手机相机或微信扫一扫，就能直接打开这份只属于她的惊喜。';
+    }
+    openDialog(qrModal);
+    Music.chime(['E5', 'G5', 'C6'], 0.08);
+  }
+
+  if (qrCodeEl) {
+    qrCodeEl.addEventListener('click', () => {
+      if (!qrModal || !qrModal.classList.contains('is-dense')) return;
+      qrModal.classList.toggle('is-zoom');
+    });
+  }
+
+  const qrCodeBtn = $('#qrCodeBtn');
+  if (qrCodeBtn) {
+    qrCodeBtn.addEventListener('click', () => {
+      commitFormProfile();
+      closeDrawer();
+      openQrModal();
+    });
+  }
+
+  const downloadQrBtn = $('#downloadQr');
+  if (downloadQrBtn) {
+    downloadQrBtn.addEventListener('click', () => {
+      if (!qrPayload) return;
+      try {
+        const qr = qrPayload.qr;
+        const scale = Math.max(8, Math.min(24, Math.ceil(1500 / (qr.count + QR_QUIET * 2))));
+        const canvas = drawQrCanvas(qr, scale);
+        const link = document.createElement('a');
+        link.href = canvas.toDataURL('image/png');
+        link.download = '雪夜惊喜二维码.png';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showToast('二维码已保存，发给她长按就能识别');
+      } catch (err) {
+        showToast('保存失败了，试试直接扫屏幕上的二维码');
+      }
+    });
+  }
+
+  const copyQrLinkBtn = $('#copyQrLink');
+  if (copyQrLinkBtn) {
+    copyQrLinkBtn.addEventListener('click', () => {
+      if (!qrPayload) return;
+      copyText(qrPayload.link, () => {
+        showToast('专属链接已复制，发给她就能带着你的定制打开');
+      }, () => {
+        window.prompt('复制下面的专属链接发给她：', qrPayload.link);
+      });
     });
   }
 
