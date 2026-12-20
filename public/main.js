@@ -13,7 +13,7 @@
   const TAU = Math.PI * 2;
 
   const STORAGE = {
-    profile: 'xmas-jianghu-profile-v1',
+    profile: 'xmas-jianghu-profile-v2',
     state: 'xmas-jianghu-state-v1'
   };
 
@@ -49,47 +49,50 @@
   const DEFAULTS = {
     to: '小玉晗',
     from: '小瑾宸',
-    place: '汴京',
+    place: '杭州',
     letter: [
-      '圣诞快乐呀。',
-      '写这封信的时候，窗外还没有下雪，但我突然很想把一整个江湖的雪都送给你。于是，有了这个小地方。',
-      '谢谢你出现在我的江湖里。愿你接下来的每一天，下本都有好掉落，抽卡都有好运气，抬头都能遇见好风景；也愿你在现实里，被认真对待，被温柔偏爱，平安喜乐，万事胜意。',
-      '新的一岁，如果有什么想去的地方、想做的事、想吃的店，记得叫上我。',
+      '见字如面，圣诞快乐呀。',
+      '写这封信的时候，窗外还没有下雪。我忽然很想把一整个冬天的雪都送给你——杭州的断桥残雪也好，西湖边零零星星飘下的几片也好，只要落在你肩头，就算数。',
+      '认识你以后，江湖好像换了一副模样。从前打本只想着通关，现在会记得停下来：看你在河坊街的灯下挑小玩意，看你在三潭印月旁边发呆，看一朵云走得慢，也跟着你一起慢下来。',
+      '其实我最想谢你的，是那些地图上找不到的地方——我话只说了一半你就懂了，副本翻车我们一起笑到停不下来，还有每次我喊『打本吗』，你都会来。',
+      '江湖很大，杭州很小，小到一条苏堤就能走到头。可我最想去的地方，从来不是哪个坐标，而是有你在的那一格。',
+      '新的一岁，愿你下本都有好掉落，抽卡都有好运气，熬夜之后依然精神，难过从来不过夜；也愿现实里的你，被认真对待，被温柔偏爱，平安喜乐，万事胜意。',
+      '等雪落下来，我们就去西湖边走一走。',
       'Merry Christmas，我们雪里见。'
     ].join('\n\n'),
-    quote: '愿你三冬暖，春不寒；愿你天黑有灯，下雨有伞。'
+    quote: '愿断桥的雪落在你肩头，都是温柔；愿你被这世界，认真偏爱。'
   };
 
   const MEMORIES = [
-    { icon: 'i-snow', title: '一起看过一场雪', desc: '不管是在汴京，还是在屏幕这头。' },
-    { icon: 'i-sword', title: '一起下过一次本', desc: '翻车也笑，通关更值得记。' },
-    { icon: 'i-camera', title: '一起拍过一张照', desc: '风景会旧，照片里的开心不会。' },
-    { icon: 'i-cloud', title: '一起发过一阵呆', desc: '什么也不做，也很好。' },
-    { icon: 'i-moon', title: '一起熬过一次夜', desc: '第二天的黑眼圈，是快乐的证据。' },
-    { icon: 'i-map', title: '一起迷过一次路', desc: '江湖这么大，走错也是风景。' },
-    { icon: 'i-chat', title: '一起吐槽过一句', desc: '有些话，只适合讲给懂的人听。' },
-    { icon: 'i-calendar', title: '约好下次还要一起', desc: '这一条，留给以后慢慢点亮。' }
+    { icon: 'i-snow', title: '一起等过断桥的雪', desc: '雪落西湖无声，落在心上却有回音。' },
+    { icon: 'i-sword', title: '并肩闯过的江湖', desc: '翻车也笑场，通关那刻连风都在喝彩。' },
+    { icon: 'i-camera', title: '镜头里的杭州', desc: '河坊街的灯、三潭的月，都输给你回头那一眼。' },
+    { icon: 'i-cloud', title: '曲院风荷的茶烟', desc: '一盏龙井，坐一下午，什么也不做也很好。' },
+    { icon: 'i-moon', title: '西湖夜里的明月', desc: '熬最深的夜，看最圆的月，聊最久的闲话。' },
+    { icon: 'i-map', title: '苏堤白堤上迷过路', desc: '走错也没关系，身边有人就不算冤枉路。' },
+    { icon: 'i-chat', title: '深夜里的碎碎念', desc: '有些话只讲给懂的人听，你一开口我都在。' },
+    { icon: 'i-calendar', title: '约好把杭州走遍', desc: '这一条先空着，留给下一场雪慢慢点亮。' }
   ];
 
   const FORTUNES = [
-    { rank: '上上签', title: '雪夜逢金', poem: '雪落千山白，今朝好运来。', good: '下本 · 抽卡 · 喝热奶茶', bad: '犹豫 · 熬夜 · 空着肚子', lucky: '热奶茶' },
-    { rank: '上上签', title: '好事成双', poem: '灯花昨夜报，喜事今朝双。', good: '组队 · 合影 · 分享好消息', bad: '单排 · 想太多', lucky: '红围巾' },
-    { rank: '上上签', title: '欧气满格', poem: '金光乍现处，正是得意时。', good: '开箱 · 强化 · 大胆一试', bad: '上头 · 和别人比较', lucky: '平安果' },
-    { rank: '上签', title: '良人同行', poem: '江湖路远，有人并肩。', good: '闲聊 · 看风景 · 见想见的人', bad: '独行 · 口是心非', lucky: '小灯笼' },
-    { rank: '上签', title: '柳暗花明', poem: '山重水复后，忽见一枝春。', good: '探索 · 尝试 · 换个心情', bad: '钻牛角尖 · 否定自己', lucky: '糖炒栗子' },
-    { rank: '上上签', title: '岁岁平安', poem: '一岁一礼，一寸欢喜。', good: '早睡 · 许愿 · 吃顿好的', bad: '焦虑 · 忘记夸自己', lucky: '热可可' }
+    { rank: '上上签', title: '雪夜逢金', poem: '断桥雪初落，好事正敲门。', good: '打本 · 拍照 · 喝一碗热酒酿', bad: '熬夜 · 犹豫 · 空着肚子', lucky: '酒酿圆子' },
+    { rank: '上上签', title: '好事成双', poem: '西湖灯影里，喜事一双双。', good: '组队 · 合影 · 分享好消息', bad: '单排 · 想太多', lucky: '红灯笼' },
+    { rank: '上上签', title: '欧气满格', poem: '金光落衣袂，欧气正当时。', good: '开箱 · 强化 · 大胆一试', bad: '上头 · 和别人比较', lucky: '糖炒栗子' },
+    { rank: '上签', title: '良人同行', poem: '苏堤杨柳岸，有人并肩行。', good: '逛西湖 · 看晚霞 · 见想见的人', bad: '独行 · 口是心非', lucky: '小灯笼' },
+    { rank: '上签', title: '柳暗花明', poem: '山重水复处，忽见一枝春。', good: '探索 · 尝试 · 换个心情', bad: '钻牛角尖 · 否定自己', lucky: '定胜糕' },
+    { rank: '上上签', title: '岁岁平安', poem: '灵隐钟声远，岁岁皆平安。', good: '早睡 · 许愿 · 吃顿好的', bad: '焦虑 · 忘记夸自己', lucky: '热可可' }
   ];
 
   const GIFTS = [
     {
       tag: '01', kicker: 'CHRISTMAS GIFT · No.01', icon: 'i-cup', title: '冬日暖手礼', type: '热饮券',
-      desc: '凭此券兑换一杯热饮，口味你选，加料我请。冬天很冷，但你手里得有杯热的。',
+      desc: '凭此券兑换一杯热饮，口味你选，加料我请。西湖边的风再冷，你手里也得捧着一杯热的。',
       valid: '这个冬天', note: '截图有效，当面兑现。',
       wrap: '#c2483e', wrap2: '#8c252b', wrapHi: '#e06a5a', ribbon: '#f2cf93'
     },
     {
       tag: '02', kicker: 'CHRISTMAS GIFT · No.02', icon: 'i-bolt', title: '江湖救急礼', type: '随叫随到券',
-      desc: '缺人打本、拍照、看风景，或者只是想找个人说说话，喊一声就到。',
+      desc: '缺人打本、逛西湖、拍照，或者只是想找个人说说话，喊一声就到。',
       valid: '一直有效', note: '不限次数，但请放心麻烦我。',
       wrap: '#2f6252', wrap2: '#183c35', wrapHi: '#4a8570', ribbon: '#f0d29b'
     },
@@ -101,8 +104,8 @@
     },
     {
       tag: '04', kicker: 'CHRISTMAS GIFT · No.04', icon: 'i-wish', title: '心想事成礼', type: '许愿券',
-      desc: '许一个不太离谱的小愿望，我来认真实现。至于多离谱算离谱——你说了算。',
-      valid: '圣诞节起一年', note: '许愿时请大声一点，圣诞老人也在听。',
+      desc: '许一个不太离谱的小愿望，我来认真实现。要是许愿「一起去看一场杭州的雪」，那就更好了。',
+      valid: '圣诞节起一年', note: '许愿时请大声一点，西湖的雪也在听。',
       wrap: '#d3a35e', wrap2: '#956633', wrapHi: '#f2d39c', ribbon: '#b13234'
     },
     {
@@ -117,6 +120,211 @@
       valid: '永久', note: '读完信，还可以生成一张专属雪夜贺卡带走。',
       final: true,
       wrap: '#d9a35f', wrap2: '#9a6937', wrapHi: '#f7d9a4', ribbon: '#b13234'
+    }
+  ];
+
+  /* 卷一 · 杭州四景：每张卡片一幅手绘 SVG 景窗，点亮后灯火层（.hz-art__glow）渐显 */
+  const SCENES = [
+    {
+      key: 'bridge',
+      label: '西湖 · 白堤',
+      title: '断桥残雪',
+      line: '积雪初融，像断未断。',
+      wish: '听说雪天一起走过断桥的人，会一直走到白头。',
+      toast: '断桥的灯亮了',
+      art: '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+        '<defs>' +
+        '<linearGradient id="hzB-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061627"/><stop offset=".55" stop-color="#0f3147"/><stop offset="1" stop-color="#1c4a5d"/></linearGradient>' +
+        '<linearGradient id="hzB-lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123449"/><stop offset="1" stop-color="#04121d"/></linearGradient>' +
+        '<linearGradient id="hzB-snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6fbfd"/><stop offset="1" stop-color="#b4cedb"/></linearGradient>' +
+        '<radialGradient id="hzB-moon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe9be" stop-opacity=".9"/><stop offset=".4" stop-color="#f3c98a" stop-opacity=".26"/><stop offset="1" stop-color="#f3c98a" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="hzB-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe1a6" stop-opacity=".95"/><stop offset=".45" stop-color="#f7b866" stop-opacity=".5"/><stop offset="1" stop-color="#f7b866" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<rect width="320" height="200" fill="url(#hzB-sky)"/>' +
+        '<g fill="#f8eedb"><circle cx="30" cy="28" r="1.1" opacity=".6"/><circle cx="86" cy="18" r=".9" opacity=".45"/><circle cx="130" cy="44" r="1.2" opacity=".5"/><circle cx="176" cy="22" r=".9" opacity=".4"/><circle cx="300" cy="30" r="1.1" opacity=".55"/><circle cx="210" cy="62" r=".8" opacity=".35"/></g>' +
+        '<circle cx="250" cy="46" r="48" fill="url(#hzB-moon)"/>' +
+        '<circle cx="250" cy="46" r="15" fill="#f6e3c0"/>' +
+        '<path d="M0 112 C 34 92 66 94 98 108 C 132 122 164 100 204 94 C 238 89 272 100 320 96 L320 132 L0 132 Z" fill="#0c2839"/>' +
+        '<g transform="translate(60 88)" fill="#08202f"><path d="M-1.4 -18 H1.4 V18 H-1.4 Z"/><path d="M-8 6 L0 -3 L8 6 Z"/><path d="M-6 11 L0 4 L6 11 Z"/><rect x="-3.6" y="11" width="7.2" height="14"/></g>' +
+        '<rect y="126" width="320" height="74" fill="url(#hzB-lake)"/>' +
+        '<g stroke="#9fc6d6" stroke-opacity=".18" stroke-width="1.2" stroke-linecap="round" fill="none"><path d="M24 172 h34"/><path d="M94 180 h22"/><path d="M214 174 h38"/><path d="M268 186 h24"/><path d="M140 190 h30"/></g>' +
+        '<path d="M20 140 Q160 72 300 140 L300 150 Q160 84 20 150 Z" fill="url(#hzB-snow)"/>' +
+        '<path d="M20 150 Q160 84 300 150" fill="none" stroke="#5d8093" stroke-opacity=".55" stroke-width="1.6"/>' +
+        '<g fill="#3f6275" opacity=".55"><path d="M84 116 q10 -6 20 -8 q-2 5 -12 9 z"/><path d="M150 100 q8 -4 16 -5 q-2 4 -10 6 z"/><path d="M208 112 q10 5 18 9 q-8 1 -17 -5 z"/><path d="M108 128 q8 4 16 6 q-8 1 -15 -4 z"/></g>' +
+        '<g fill="#0f2b3d"><rect x="57" y="113" width="3.6" height="12" rx="1"/><rect x="102" y="101" width="3.6" height="12" rx="1"/><rect x="158.2" y="96" width="3.6" height="12" rx="1"/><rect x="214.4" y="101" width="3.6" height="12" rx="1"/><rect x="259.4" y="113" width="3.6" height="12" rx="1"/></g>' +
+        '<g fill="#f4fafd"><circle cx="58.8" cy="112" r="2.8"/><circle cx="103.8" cy="100" r="2.8"/><circle cx="160" cy="95" r="2.8"/><circle cx="216.2" cy="100" r="2.8"/><circle cx="261.2" cy="112" r="2.8"/></g>' +
+        '<g fill="#12293a"><rect x="42" y="120" width="3" height="18" rx="1"/><rect x="275" y="120" width="3" height="18" rx="1"/></g>' +
+        '<g fill="#7c3a30"><circle cx="43.5" cy="119" r="4.2"/><circle cx="276.5" cy="119" r="4.2"/></g>' +
+        '<g class="hz-art__glow">' +
+        '<circle cx="43.5" cy="119" r="22" fill="url(#hzB-glow)"/><circle cx="276.5" cy="119" r="22" fill="url(#hzB-glow)"/>' +
+        '<circle cx="43.5" cy="119" r="4.6" fill="#ffe2a8"/><circle cx="276.5" cy="119" r="4.6" fill="#ffe2a8"/>' +
+        '<ellipse cx="43.5" cy="156" rx="7" ry="2.4" fill="#f7c079" opacity=".55"/><ellipse cx="276.5" cy="156" rx="7" ry="2.4" fill="#f7c079" opacity=".55"/>' +
+        '</g>' +
+        '<g fill="#f5fafe"><circle cx="44" cy="22" r="1.6" opacity=".8"/><circle cx="112" cy="58" r="1.4" opacity=".7"/><circle cx="166" cy="34" r="1.8" opacity=".75"/><circle cx="228" cy="76" r="1.5" opacity=".7"/><circle cx="286" cy="60" r="1.3" opacity=".65"/><circle cx="68" cy="78" r="1.2" opacity=".6"/><circle cx="196" cy="140" r="1.3" opacity=".5"/><circle cx="132" cy="166" r="1.2" opacity=".45"/><circle cx="260" cy="160" r="1.4" opacity=".5"/><circle cx="16" cy="96" r="1.3" opacity=".6"/><circle cx="80" cy="146" r="1.1" opacity=".45"/><circle cx="296" cy="108" r="1.2" opacity=".55"/></g>' +
+        '</svg>'
+    },
+    {
+      key: 'moon',
+      label: '西湖 · 小瀛洲',
+      title: '三潭印月',
+      line: '三座石塔，各捧一轮月。',
+      wish: '石塔里点的是烛火，我心里点的是你。',
+      toast: '三潭的灯亮了',
+      art: '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+        '<defs>' +
+        '<linearGradient id="hzT-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#051525"/><stop offset=".55" stop-color="#0f2d44"/><stop offset="1" stop-color="#1a4152"/></linearGradient>' +
+        '<linearGradient id="hzT-lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#103145"/><stop offset="1" stop-color="#05131f"/></linearGradient>' +
+        '<radialGradient id="hzT-moon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe9be" stop-opacity=".85"/><stop offset=".42" stop-color="#f3c98a" stop-opacity=".24"/><stop offset="1" stop-color="#f3c98a" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="hzT-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe1a6" stop-opacity=".9"/><stop offset=".5" stop-color="#f7b866" stop-opacity=".42"/><stop offset="1" stop-color="#f7b866" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<rect width="320" height="200" fill="url(#hzT-sky)"/>' +
+        '<g fill="#f8eedb"><circle cx="34" cy="30" r="1.1" opacity=".55"/><circle cx="78" cy="50" r=".9" opacity=".4"/><circle cx="118" cy="22" r="1.2" opacity=".5"/><circle cx="216" cy="26" r="1" opacity=".45"/><circle cx="262" cy="48" r="1.1" opacity=".5"/><circle cx="296" cy="22" r=".9" opacity=".4"/></g>' +
+        '<circle cx="160" cy="52" r="72" fill="url(#hzT-moon)"/>' +
+        '<circle cx="160" cy="52" r="24" fill="#f7e5c4"/>' +
+        '<circle cx="152" cy="45" r="5" fill="#d9bb8c" opacity=".3"/><circle cx="168" cy="59" r="6.5" fill="#d9bb8c" opacity=".22"/>' +
+        '<path d="M0 110 C 36 94 70 96 102 106 L102 124 L0 124 Z" fill="#0b2638"/>' +
+        '<path d="M198 106 C 232 92 270 96 320 104 L320 124 L198 124 Z" fill="#0b2638"/>' +
+        '<g transform="translate(268 74)" fill="#071d2c"><path d="M-1 -14 H1 V18 H-1 Z"/><path d="M-7 0 L0 -7 L7 0 Z"/><path d="M-6 6 L0 0 L6 6 Z"/><path d="M-5 12 L0 6 L5 12 Z"/><rect x="-3" y="12" width="6" height="8"/></g>' +
+        '<rect y="120" width="320" height="80" fill="url(#hzT-lake)"/>' +
+        '<ellipse cx="160" cy="130" rx="24" ry="3" fill="#f6d9a6" opacity=".32"/><ellipse cx="160" cy="140" rx="13" ry="2" fill="#f6d9a6" opacity=".2"/>' +
+        '<g stroke="#9fc6d6" stroke-opacity=".2" stroke-width="1.2" stroke-linecap="round" fill="none"><path d="M22 136 h30"/><path d="M96 190 h26"/><path d="M206 188 h30"/><path d="M280 140 h24"/><path d="M36 182 h18"/></g>' +
+        '<g fill="#04101a" opacity=".75"><ellipse cx="82" cy="155" rx="17" ry="4"/><ellipse cx="160" cy="155" rx="17" ry="4"/><ellipse cx="238" cy="155" rx="17" ry="4"/></g>' +
+        '<g fill="#0a2233">' +
+        '<g transform="translate(82 152)"><circle cy="-14" r="13"/><rect x="-9" y="-28" width="18" height="4" rx="2"/><rect x="-3.5" y="-37" width="7" height="9"/><path d="M-13 -36 L0 -47 L13 -36 Z" fill="#081c2b"/><circle cy="-49" r="2.2" fill="#081c2b"/></g>' +
+        '<g transform="translate(160 152)"><circle cy="-14" r="13"/><rect x="-9" y="-28" width="18" height="4" rx="2"/><rect x="-3.5" y="-37" width="7" height="9"/><path d="M-13 -36 L0 -47 L13 -36 Z" fill="#081c2b"/><circle cy="-49" r="2.2" fill="#081c2b"/></g>' +
+        '<g transform="translate(238 152)"><circle cy="-14" r="13"/><rect x="-9" y="-28" width="18" height="4" rx="2"/><rect x="-3.5" y="-37" width="7" height="9"/><path d="M-13 -36 L0 -47 L13 -36 Z" fill="#081c2b"/><circle cy="-49" r="2.2" fill="#081c2b"/></g>' +
+        '</g>' +
+        '<g class="hz-art__glow">' +
+        '<g transform="translate(82 152)"><circle cy="-14" r="27" fill="url(#hzT-glow)"/><g fill="#ffe3ab"><circle cy="-14" r="3.4"/><circle cx="-6.5" cy="-19" r="2.1"/><circle cx="6.5" cy="-19" r="2.1"/><circle cx="-6.5" cy="-9" r="2.1"/><circle cx="6.5" cy="-9" r="2.1"/></g><ellipse cy="22" rx="5" ry="13" fill="#f7c079" opacity=".38"/><circle cy="34" r="2.6" fill="#ffd88f"/></g>' +
+        '<g transform="translate(160 152)"><circle cy="-14" r="27" fill="url(#hzT-glow)"/><g fill="#ffe3ab"><circle cy="-14" r="3.4"/><circle cx="-6.5" cy="-19" r="2.1"/><circle cx="6.5" cy="-19" r="2.1"/><circle cx="-6.5" cy="-9" r="2.1"/><circle cx="6.5" cy="-9" r="2.1"/></g><ellipse cy="22" rx="5" ry="13" fill="#f7c079" opacity=".38"/><circle cy="34" r="2.6" fill="#ffd88f"/></g>' +
+        '<g transform="translate(238 152)"><circle cy="-14" r="27" fill="url(#hzT-glow)"/><g fill="#ffe3ab"><circle cy="-14" r="3.4"/><circle cx="-6.5" cy="-19" r="2.1"/><circle cx="6.5" cy="-19" r="2.1"/><circle cx="-6.5" cy="-9" r="2.1"/><circle cx="6.5" cy="-9" r="2.1"/></g><ellipse cy="22" rx="5" ry="13" fill="#f7c079" opacity=".38"/><circle cy="34" r="2.6" fill="#ffd88f"/></g>' +
+        '</g>' +
+        '<g fill="#f5fafe"><circle cx="40" cy="72" r="1.5" opacity=".75"/><circle cx="104" cy="38" r="1.3" opacity=".65"/><circle cx="206" cy="84" r="1.6" opacity=".7"/><circle cx="286" cy="78" r="1.3" opacity=".6"/><circle cx="236" cy="36" r="1.2" opacity=".6"/><circle cx="128" cy="96" r="1.2" opacity=".55"/><circle cx="58" cy="166" r="1.3" opacity=".45"/><circle cx="124" cy="174" r="1.1" opacity=".4"/><circle cx="204" cy="170" r="1.2" opacity=".4"/><circle cx="288" cy="160" r="1.4" opacity=".5"/><circle cx="16" cy="52" r="1.2" opacity=".55"/></g>' +
+        '</svg>'
+    },
+    {
+      key: 'bell',
+      label: '灵隐 · 飞来峰',
+      title: '灵隐晚钟',
+      line: '钟声一响，烦恼都轻了。',
+      wish: '我在钟声里许了个愿：愿你岁岁平安，事事顺遂。',
+      toast: '灵隐的灯亮了',
+      art: '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+        '<defs>' +
+        '<linearGradient id="hzL-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07182a"/><stop offset=".6" stop-color="#143548"/><stop offset="1" stop-color="#1d4252"/></linearGradient>' +
+        '<linearGradient id="hzL-bell" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a2a17"/><stop offset=".45" stop-color="#8a663a"/><stop offset="1" stop-color="#3d2c19"/></linearGradient>' +
+        '<linearGradient id="hzL-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef6f9"/><stop offset="1" stop-color="#9fbccb"/></linearGradient>' +
+        '<radialGradient id="hzL-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe1a6" stop-opacity=".92"/><stop offset=".45" stop-color="#f7b866" stop-opacity=".46"/><stop offset="1" stop-color="#f7b866" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<rect width="320" height="200" fill="url(#hzL-sky)"/>' +
+        '<path d="M0 136 L0 66 L26 54 L50 70 L76 60 L104 84 L132 112 L156 136 Z" fill="#0a2131"/>' +
+        '<path d="M0 66 L26 54 L50 70 L76 60 L104 84 L132 112" fill="none" stroke="#cfe3ea" stroke-opacity=".28" stroke-width="2" stroke-linejoin="round"/>' +
+        '<path d="M118 136 L150 86 L188 70 L232 78 L266 64 L320 92 L320 136 Z" fill="#0a2232" opacity=".9"/>' +
+        '<path d="M150 86 L188 70 L232 78 L266 64" fill="none" stroke="#cfe3ea" stroke-opacity=".2" stroke-width="2" stroke-linejoin="round"/>' +
+        '<g fill="#f8eedb"><circle cx="150" cy="30" r="1.1" opacity=".55"/><circle cx="196" cy="18" r=".9" opacity=".45"/><circle cx="242" cy="40" r="1.2" opacity=".5"/><circle cx="300" cy="24" r="1" opacity=".45"/><circle cx="40" cy="24" r="1" opacity=".4"/></g>' +
+        '<circle cx="262" cy="40" r="30" fill="url(#hzL-glow)" opacity=".35"/>' +
+        '<circle cx="262" cy="40" r="11" fill="#d9c7a4" opacity=".5"/>' +
+        '<rect y="150" width="320" height="50" fill="#071a27"/>' +
+        '<path d="M0 152 C 60 142 120 146 180 152 C 240 158 280 150 320 146 L320 162 L0 162 Z" fill="#dbe8ee" opacity=".1"/>' +
+        '<g fill="#08202f">' +
+        '<rect x="0" y="118" width="10" height="52"/><path d="M-4 118 Q 4 108 16 110 L 8 124 Z"/>' +
+        '</g>' +
+        '<path d="M-8 96 C 14 102 24 118 22 140" fill="none" stroke="#0a2536" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M-6 84 C 18 90 40 98 56 112" fill="none" stroke="#0a2536" stroke-width="4" stroke-linecap="round"/>' +
+        '<g fill="#0a2536"><path d="M14 108 q10 -8 22 -6 q-10 4 -16 12 z"/><path d="M34 98 q12 -6 24 -2 q-12 2 -18 10 z"/><path d="M6 120 q12 -4 22 2 q-12 0 -18 8 z"/><path d="M46 112 q10 -4 20 2 q-10 0 -14 8 z"/></g>' +
+        '<g fill="#e9f3f7" opacity=".75"><path d="M14 108 q10 -8 22 -6 q-4 3 -8 5 q-8 0 -14 1 z"/><path d="M34 98 q12 -6 24 -2 q-6 2 -10 3 q-8 -2 -14 -1 z"/><path d="M6 120 q12 -4 22 2 q-6 -1 -10 0 q-6 0 -12 -2 z"/></g>' +
+        '<g>' +
+        '<path d="M18 86 Q 60 68 84 50 Q 108 68 150 86 L 143 92 H 25 Z" fill="#071a28"/>' +
+        '<path d="M25 85 Q 60 68 84 50 Q 108 68 143 85" fill="none" stroke="#e6f1f5" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<rect x="30" y="92" width="108" height="7" rx="1.5" fill="#0a1f2e"/>' +
+        '<rect x="40" y="99" width="5" height="42" fill="#0a1f2e"/><rect x="123" y="99" width="5" height="42" fill="#0a1f2e"/>' +
+        '<rect x="83" y="99" width="3" height="14" fill="#3b2c1b"/>' +
+        '<path d="M66 116 H100 Q 103 116 103 120 L 107 150 Q 107 158 99 158 H 67 Q 59 158 59 150 L 63 120 Q 63 116 66 116 Z" fill="url(#hzL-bell)"/>' +
+        '<rect x="57" y="155" width="52" height="6" rx="3" fill="#3a2a18"/>' +
+        '<ellipse cx="105" cy="134" rx="4" ry="9" fill="#3a2a18"/>' +
+        '<path d="M66 116 H100" fill="none" stroke="#d9c08c" stroke-opacity=".5" stroke-width="1.6"/>' +
+        '<rect x="66" y="110" width="34" height="6" rx="3" fill="#dfe9ee" opacity=".85"/>' +
+        '<g fill="#0a1f2e"><rect x="138" y="136" width="4" height="34"/></g>' +
+        '<rect x="112" y="132" width="48" height="7" rx="3.5" fill="#5a3b22"/>' +
+        '<rect x="122" y="112" width="2" height="20" fill="#3a2a18"/><rect x="146" y="112" width="2" height="20" fill="#3a2a18"/>' +
+        '<rect x="116" y="104" width="40" height="5" rx="2" fill="#0a1f2e"/>' +
+        '</g>' +
+        '<g>' +
+        '<path d="M180 92 Q 204 82 218 68 H 244 Q 258 82 284 92 L 278 97 H 186 Z" fill="#081c2a"/>' +
+        '<path d="M186 91 Q 204 82 218 68 H 244 Q 258 82 278 91" fill="none" stroke="#e6f1f5" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>' +
+        '<rect x="192" y="97" width="80" height="6" fill="#0a2030"/>' +
+        '<rect x="196" y="103" width="72" height="4" fill="#0a2030"/>' +
+        '<path d="M190 156 V 122 L 214 112 H 250 L 274 122 V 156 Z" fill="#081c2a"/>' +
+        '<rect x="190" y="112" width="84" height="5" fill="#0a2131"/>' +
+        '<rect x="200" y="120" width="6" height="36" fill="#0c2537"/><rect x="226" y="120" width="6" height="36" fill="#0c2537"/><rect x="252" y="120" width="6" height="36" fill="#0c2537"/>' +
+        '<rect x="186" y="156" width="92" height="6" fill="#0a1e2d"/><rect x="180" y="162" width="104" height="6" fill="#0b2131"/>' +
+        '</g>' +
+        '<g fill="#7c3a30"><circle cx="196" cy="112" r="3.4"/><circle cx="266" cy="112" r="3.4"/></g>' +
+        '<g fill="#081c2a"><rect x="206" y="172" width="4" height="4"/></g>' +
+        '<g fill="#becfd8" opacity=".35"><path d="M203 170 q-6 -10 2 -16 q8 -6 0 -14 q-6 -8 2 -12" fill="none" stroke="#becfd8" stroke-width="1.6" stroke-linecap="round"/><path d="M216 168 q6 -10 -1 -18 q-6 -8 3 -14" fill="none" stroke="#becfd8" stroke-width="1.4" stroke-linecap="round"/></g>' +
+        '<g class="hz-art__glow">' +
+        '<circle cx="84" cy="150" r="34" fill="url(#hzL-glow)" opacity=".9"/>' +
+        '<path d="M67 150 Q 84 160 101 150 L 100 155 Q 84 165 68 155 Z" fill="#ffe0a2" opacity=".8"/>' +
+        '<ellipse cx="84" cy="176" rx="30" ry="8" fill="url(#hzL-glow)" opacity=".8"/>' +
+        '<g fill="#ffdc9a"><rect x="203" y="126" width="18" height="22" rx="2"/><rect x="235" y="126" width="18" height="22" rx="2"/><rect x="260" y="126" width="10" height="22" rx="2"/></g>' +
+        '<g stroke="#8a5a24" stroke-opacity=".55" stroke-width="1.2"><path d="M212 126 v22 M206 137 h12 M244 126 v22 M238 137 h12"/></g>' +
+        '<circle cx="196" cy="112" r="14" fill="url(#hzL-glow)"/><circle cx="266" cy="112" r="14" fill="url(#hzL-glow)"/>' +
+        '<circle cx="196" cy="112" r="3.6" fill="#ffe2a8"/><circle cx="266" cy="112" r="3.6" fill="#ffe2a8"/>' +
+        '<circle cx="206" cy="172" r="10" fill="url(#hzL-glow)" opacity=".7"/><circle cx="208" cy="170" r="1.8" fill="#ffd88f"/>' +
+        '</g>' +
+        '<g fill="#f5fafe"><circle cx="60" cy="34" r="1.5" opacity=".7"/><circle cx="108" cy="54" r="1.3" opacity=".65"/><circle cx="172" cy="48" r="1.6" opacity=".7"/><circle cx="290" cy="70" r="1.4" opacity=".6"/><circle cx="18" cy="60" r="1.2" opacity=".55"/><circle cx="130" cy="140" r="1.3" opacity=".5"/><circle cx="176" cy="172" r="1.2" opacity=".45"/><circle cx="156" cy="120" r="1.1" opacity=".5"/><circle cx="302" cy="130" r="1.3" opacity=".5"/><circle cx="46" cy="150" r="1.2" opacity=".5"/></g>' +
+        '</svg>'
+    },
+    {
+      key: 'street',
+      label: '河坊街 · 夜市',
+      title: '河坊灯火',
+      line: '灯亮起来，热闹都归你。',
+      wish: '等哪天你来了杭州，这整条街的灯火，我都陪你逛一遍。',
+      toast: '河坊街的灯亮了',
+      art: '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+        '<defs>' +
+        '<linearGradient id="hzH-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071827"/><stop offset=".6" stop-color="#153649"/><stop offset="1" stop-color="#1c4152"/></linearGradient>' +
+        '<linearGradient id="hzH-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2537"/><stop offset="1" stop-color="#04101a"/></linearGradient>' +
+        '<linearGradient id="hzH-lan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#e2533f"/></linearGradient>' +
+        '<radialGradient id="hzH-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd08a" stop-opacity=".95"/><stop offset=".45" stop-color="#f79c54" stop-opacity=".48"/><stop offset="1" stop-color="#f79c54" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<rect width="320" height="200" fill="url(#hzH-sky)"/>' +
+        '<g fill="#f8eedb"><circle cx="60" cy="22" r="1.1" opacity=".5"/><circle cx="140" cy="16" r=".9" opacity=".4"/><circle cx="236" cy="20" r="1.1" opacity=".5"/><circle cx="292" cy="34" r=".9" opacity=".4"/><circle cx="24" cy="44" r=".9" opacity=".4"/><circle cx="190" cy="40" r=".8" opacity=".35"/></g>' +
+        '<path d="M110 128 V 92 Q 124 82 134 70 L 186 70 Q 196 82 210 92 V 128 Z" fill="#0a2131"/>' +
+        '<path d="M102 92 Q 124 84 134 70 L 186 70 Q 196 84 218 92 L 212 97 H 108 Z" fill="#081c2b"/>' +
+        '<path d="M108 91 Q 124 84 134 70 L 186 70 Q 196 84 212 91" fill="none" stroke="#e6f1f5" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M0 128 V 96 L 78 108 V 172 H 0 Z" fill="#0a2030"/>' +
+        '<path d="M-4 96 L 84 108 L 84 114 L -4 102 Z" fill="#071a28"/>' +
+        '<path d="M-4 96 L 84 108" fill="none" stroke="#e6f1f5" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="M320 124 V 92 L 242 106 V 170 H 320 Z" fill="#0a2030"/>' +
+        '<path d="M324 92 L 236 106 L 236 112 L 324 98 Z" fill="#071a28"/>' +
+        '<path d="M324 92 L 236 106" fill="none" stroke="#e6f1f5" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<g fill="#0c2537"><rect x="10" y="114" width="20" height="58"/><rect x="64" y="118" width="8" height="54"/><rect x="286" y="112" width="20" height="60"/><rect x="250" y="118" width="8" height="54"/></g>' +
+        '<g fill="#0d2434"><rect x="16" y="126" width="24" height="30" rx="1"/><rect x="280" y="124" width="24" height="32" rx="1"/><rect x="140" y="100" width="20" height="26" rx="1"/></g>' +
+        '<rect y="166" width="320" height="34" fill="url(#hzH-ground)"/>' +
+        '<g stroke="#9fc6d6" stroke-opacity=".14" stroke-width="1.2" fill="none"><path d="M108 172 H 212"/><path d="M84 182 H 236"/><path d="M56 193 H 264"/><path d="M160 166 V 200"/></g>' +
+        '<path d="M0 64 Q 160 112 320 60" fill="none" stroke="#3d4a46" stroke-width="1.6"/>' +
+        '<g fill="#6e2428"><ellipse cx="32" cy="80" rx="6" ry="8"/><ellipse cx="82" cy="93" rx="6" ry="8"/><ellipse cx="130" cy="100" rx="6" ry="8"/><ellipse cx="178" cy="100" rx="6" ry="8"/><ellipse cx="226" cy="94" rx="6" ry="8"/><ellipse cx="274" cy="82" rx="6" ry="8"/></g>' +
+        '<g fill="#3d2a1c"><rect x="27" y="70" width="10" height="3" rx="1"/><rect x="77" y="83" width="10" height="3" rx="1"/><rect x="125" y="90" width="10" height="3" rx="1"/><rect x="173" y="90" width="10" height="3" rx="1"/><rect x="221" y="84" width="10" height="3" rx="1"/><rect x="269" y="72" width="10" height="3" rx="1"/></g>' +
+        '<g>' +
+        '<path d="M114 164 Q 128 138 144 164 Z" fill="#7e322d"/>' +
+        '<path d="M114 164 Q 128 138 144 164" fill="none" stroke="#e6f1f5" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<path d="M129 162 V 180" stroke="#2b1c12" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<circle cx="129" cy="170" r="5" fill="#0a1e2d"/><rect x="124" y="175" width="10" height="17" rx="4" fill="#0a1e2d"/>' +
+        '</g>' +
+        '<g class="hz-art__glow">' +
+        '<g>' +
+        '<circle cx="32" cy="80" r="22" fill="url(#hzH-glow)"/><circle cx="82" cy="93" r="22" fill="url(#hzH-glow)"/><circle cx="130" cy="100" r="22" fill="url(#hzH-glow)"/><circle cx="178" cy="100" r="22" fill="url(#hzH-glow)"/><circle cx="226" cy="94" r="22" fill="url(#hzH-glow)"/><circle cx="274" cy="82" r="22" fill="url(#hzH-glow)"/>' +
+        '</g>' +
+        '<g fill="url(#hzH-lan)"><ellipse cx="32" cy="80" rx="6" ry="8"/><ellipse cx="82" cy="93" rx="6" ry="8"/><ellipse cx="130" cy="100" rx="6" ry="8"/><ellipse cx="178" cy="100" rx="6" ry="8"/><ellipse cx="226" cy="94" rx="6" ry="8"/><ellipse cx="274" cy="82" rx="6" ry="8"/></g>' +
+        '<g stroke="#f7b866" stroke-width="1.4" stroke-linecap="round"><path d="M32 88 v7"/><path d="M82 101 v7"/><path d="M130 108 v7"/><path d="M178 108 v7"/><path d="M226 102 v7"/><path d="M274 90 v7"/></g>' +
+        '<g fill="#ffd88f"><rect x="16" y="126" width="24" height="30" rx="1"/><rect x="280" y="124" width="24" height="32" rx="1"/><rect x="140" y="100" width="20" height="26" rx="1"/></g>' +
+        '<g stroke="#8a5a24" stroke-opacity=".6" stroke-width="1.2"><path d="M28 126 v30 M22 136 h12 M22 146 h12 M292 124 v32 M286 134 h12 M286 146 h12 M150 100 v26 M145 112 h10"/></g>' +
+        '<g fill="#f7b866" opacity=".32"><ellipse cx="32" cy="176" rx="16" ry="3.4"/><ellipse cx="130" cy="180" rx="18" ry="3.6"/><ellipse cx="178" cy="180" rx="18" ry="3.6"/><ellipse cx="274" cy="176" rx="16" ry="3.4"/><ellipse cx="292" cy="168" rx="18" ry="4"/><ellipse cx="28" cy="168" rx="18" ry="4"/></g>' +
+        '</g>' +
+        '<g fill="#f5fafe"><circle cx="50" cy="42" r="1.5" opacity=".7"/><circle cx="106" cy="58" r="1.3" opacity=".65"/><circle cx="212" cy="52" r="1.6" opacity=".7"/><circle cx="252" cy="36" r="1.3" opacity=".6"/><circle cx="292" cy="56" r="1.4" opacity=".6"/><circle cx="156" cy="60" r="1.2" opacity=".55"/><circle cx="72" cy="140" r="1.2" opacity=".45"/><circle cx="238" cy="148" r="1.3" opacity=".45"/><circle cx="190" cy="158" r="1.1" opacity=".4"/><circle cx="102" cy="176" r="1.2" opacity=".4"/></g>' +
+        '</svg>'
     }
   ];
 
@@ -230,6 +438,7 @@
 
   function freshState() {
     return {
+      scenes: SCENES.map(() => false),
       memories: MEMORIES.map(() => false),
       fortunes: [],
       gifts: GIFTS.map(() => false),
@@ -240,6 +449,9 @@
   function loadState() {
     const raw = readJSON(STORAGE.state) || {};
     const next = freshState();
+    if (Array.isArray(raw.scenes)) {
+      next.scenes = next.scenes.map((_, index) => Boolean(raw.scenes[index]));
+    }
     if (Array.isArray(raw.memories)) {
       next.memories = next.memories.map((_, index) => Boolean(raw.memories[index]));
     }
@@ -909,7 +1121,100 @@
   }
 
   /* ========================================================================
-     卷一 · 同行录
+     卷一 · 杭州四景
+     ======================================================================== */
+
+  const sceneGrid = $('#sceneGrid');
+  const sceneCount = $('#sceneCount');
+  const sceneDots = $('#sceneDots');
+  const sceneReward = $('#sceneReward');
+
+  function updateSceneUI(celebrate) {
+    const count = state.scenes.filter(Boolean).length;
+    if (sceneCount) sceneCount.textContent = String(count);
+    if (sceneDots) {
+      $$('.scene-dots__dot', sceneDots).forEach((dot, index) => {
+        dot.classList.toggle('is-lit', Boolean(state.scenes[index]));
+      });
+    }
+    const all = count === SCENES.length;
+    if (sceneReward) {
+      sceneReward.hidden = !all;
+      if (all && celebrate) {
+        sceneReward.classList.remove('is-celebrating');
+        void sceneReward.offsetWidth;
+        sceneReward.classList.add('is-celebrating');
+        Music.chime(['G4', 'C5', 'E5', 'G5', 'B5', 'D6'], 0.1);
+      }
+    }
+  }
+
+  function toggleScene(index) {
+    const cards = $$('.scene-card', sceneGrid);
+    const card = cards[index];
+    const scene = SCENES[index];
+    if (!card || !scene || state.scenes[index]) return;
+    state.scenes[index] = true;
+    card.classList.add('is-lit');
+    card.setAttribute('aria-pressed', 'true');
+    card.setAttribute('aria-label', scene.title + '：已点亮');
+    const stateEl = $('.scene-card__state', card);
+    if (stateEl) stateEl.textContent = '灯火已亮';
+    const wishEl = $('.scene-card__wish', card);
+    if (wishEl) wishEl.textContent = scene.wish;
+    saveState();
+    Music.chime(['E5', 'G5'], 0.085);
+    showToast(scene.toast);
+    updateSceneUI(state.scenes.every(Boolean));
+  }
+
+  function renderScenes() {
+    if (!sceneGrid) return;
+    sceneGrid.textContent = '';
+    if (sceneDots) {
+      sceneDots.textContent = '';
+      SCENES.forEach((scene, index) => {
+        const dot = document.createElement('span');
+        dot.className = 'scene-dots__dot' + (state.scenes[index] ? ' is-lit' : '');
+        dot.title = scene.title;
+        sceneDots.appendChild(dot);
+      });
+    }
+    SCENES.forEach((scene, index) => {
+      const lit = Boolean(state.scenes[index]);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'scene-card reveal' + (lit ? ' is-lit' : '');
+      btn.setAttribute('aria-pressed', String(lit));
+      btn.setAttribute('aria-label', scene.title + '，' + (lit ? '已点亮' : '点一下，点亮这盏灯'));
+      btn.innerHTML =
+        '<span class="scene-card__art">' + scene.art +
+          '<span class="scene-card__lamp" aria-hidden="true"></span>' +
+        '</span>' +
+        '<span class="scene-card__body">' +
+          '<span class="scene-card__label"></span>' +
+          '<span class="scene-card__title"></span>' +
+          '<span class="scene-card__line"></span>' +
+          '<span class="scene-card__wish" aria-hidden="true"></span>' +
+          '<span class="scene-card__foot">' +
+            '<span class="scene-card__state"></span>' +
+            '<span class="scene-card__no" aria-hidden="true"></span>' +
+          '</span>' +
+        '</span>';
+      $('.scene-card__label', btn).textContent = scene.label;
+      $('.scene-card__title', btn).textContent = scene.title;
+      $('.scene-card__line', btn).textContent = scene.line;
+      $('.scene-card__wish', btn).textContent = lit ? scene.wish : '灯亮之后，这里会有一句悄悄话。';
+      $('.scene-card__state', btn).textContent = lit ? '灯火已亮' : '点亮这盏灯';
+      $('.scene-card__no', btn).textContent = '景 ' + CN_NUM[index];
+      btn.addEventListener('click', () => toggleScene(index));
+      sceneGrid.appendChild(btn);
+    });
+    updateSceneUI(false);
+  }
+
+  /* ========================================================================
+     卷二 · 同行录
      ======================================================================== */
 
   const memoryGrid = $('#memoryGrid');
@@ -972,7 +1277,7 @@
   }
 
   /* ========================================================================
-     卷二 · 奇遇签
+     卷三 · 奇遇签
      ======================================================================== */
 
   const tube = $('#fortuneTube');
@@ -1096,7 +1401,7 @@
   if (tube) tube.addEventListener('click', drawFortune);
 
   /* ========================================================================
-     卷三 · 圣诞礼匣
+     卷四 · 圣诞礼匣
      ======================================================================== */
 
   const giftGrid = $('#giftGrid');
@@ -1235,7 +1540,7 @@
   }
 
   /* ========================================================================
-     卷四 · 心笺
+     卷五 · 心笺
      ======================================================================== */
 
   const letterLocked = $('#letterLocked');
@@ -1470,6 +1775,25 @@
     const farRidge = new Path2D('M0 842 C 90 800 170 790 250 816 C 340 846 400 888 480 862 C 570 832 628 770 716 784 C 806 798 862 872 956 858 C 1014 850 1050 830 1080 820 L1080 1440 L0 1440 Z');
     ctx.fillStyle = '#173d4f';
     ctx.fill(farRidge);
+
+    // 远山塔影：西湖边的保俶塔
+    ctx.save();
+    ctx.translate(176, 700);
+    ctx.scale(1.6, 1.6);
+    ctx.fillStyle = '#0e2c3d';
+    ctx.fillRect(-1.4, -18, 2.8, 72);
+    [[-9, 2], [-8, 11], [-7, 21], [-6, 31], [-5, 42]].forEach(([w, y]) => {
+      ctx.beginPath();
+      ctx.moveTo(-w, y + 6);
+      ctx.lineTo(0, y - 4);
+      ctx.lineTo(w, y + 6);
+      ctx.closePath();
+      ctx.fill();
+    });
+    ctx.fillRect(-4, 48, 8, 20);
+    ctx.fillStyle = 'rgba(243,207,149,0.6)';
+    ctx.fillRect(-1.3, 53, 2.6, 5);
+    ctx.restore();
 
     // 中景山
     const midRidge = new Path2D('M0 954 C 100 918 190 910 290 936 C 380 960 450 994 540 962 C 630 930 692 872 780 884 C 870 896 940 962 1028 954 C 1046 952 1064 948 1080 944 L1080 1440 L0 1440 Z');
@@ -1927,7 +2251,7 @@
      ======================================================================== */
 
   function resetExperience() {
-    const ok = window.confirm('要重新体验一次吗？已点亮的印记、签文和拆开的礼匣会复位，定制内容会保留。');
+    const ok = window.confirm('要重新体验一次吗？已点亮的灯、印记、签文和拆开的礼匣会复位，定制内容会保留。');
     if (!ok) return;
     removeKey(STORAGE.state);
     try {
@@ -1968,7 +2292,7 @@
 
     const topbar = $('#topbar');
     const navLinks = $$('.nav a');
-    const sectionIds = ['memories', 'fortune', 'gifts', 'letter'];
+    const sectionIds = ['hangzhou', 'memories', 'fortune', 'gifts', 'letter'];
 
     if ('IntersectionObserver' in window) {
       const spy = new IntersectionObserver((entries) => {
@@ -2008,6 +2332,7 @@
   function init() {
     applyProfile();
     initGlobeSnow();
+    renderScenes();
     renderMemories();
     renderFortuneDots();
     updateFortuneUI();

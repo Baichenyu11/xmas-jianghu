@@ -70,7 +70,7 @@
       </div>
 
       <h1 class="intro__title" id="introTitle">有一场雪，只为你落下</h1>
-      <p class="intro__desc">来自 <span data-bind="place">汴京</span> 的圣诞奇遇，已经候在门外。</p>
+      <p class="intro__desc">来自 <span data-bind="place">杭州</span> 的圣诞奇遇，已经候在门外。</p>
       <button class="btn btn--gold" id="enterBtn" type="button">
         轻启信封
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
@@ -95,6 +95,7 @@
     </a>
 
     <nav class="nav" aria-label="章节导航">
+      <a href="#hangzhou" data-nav="hangzhou">杭州</a>
       <a href="#memories" data-nav="memories">同行录</a>
       <a href="#fortune" data-nav="fortune">奇遇签</a>
       <a href="#gifts" data-nav="gifts">圣诞礼匣</a>
@@ -179,6 +180,18 @@
             <rect x="-2" y="68" width="4" height="8" rx="1" fill="#f0c98a" opacity=".7"/>
           </g>
 
+          <!-- 宝石山上的保俶塔：西湖边的另一座塔影 -->
+          <g transform="translate(246 556)" fill="#0a2333" opacity=".9">
+            <path d="M-1 -12 H1 V48 H-1 Z"/>
+            <path d="M-7 8 L0 0 L7 8 Z"/>
+            <path d="M-6 16 L0 9 L6 16 Z"/>
+            <path d="M-5 24 L0 18 L5 24 Z"/>
+            <path d="M-5 32 L0 26 L5 32 Z"/>
+            <path d="M-4 40 L0 35 L4 40 Z"/>
+            <rect x="-3.5" y="40" width="7" height="11"/>
+          </g>
+          <ellipse cx="250" cy="612" rx="150" ry="16" fill="#cfe6ee" opacity=".08" filter="url(#softBlur)"/>
+
           <!-- 中景山与亭 -->
           <path d="M0 705 C 130 660 250 648 380 690 C 500 728 590 770 710 730 C 830 690 900 630 1030 636 C 1140 642 1230 724 1350 710 C 1390 706 1420 696 1440 690 L1440 900 L0 900 Z" fill="#0c2839"/>
           <ellipse cx="560" cy="690" rx="240" ry="24" fill="#cfe6ee" opacity=".12" filter="url(#softBlur)"/>
@@ -228,7 +241,7 @@
 
       <div class="hero__content">
         <div class="hero__copy">
-          <p class="eyebrow hero__eyebrow"><span class="eyebrow__line"></span>2026 · 江湖雪夜 · 圣诞特辑</p>
+          <p class="eyebrow hero__eyebrow"><span class="eyebrow__line"></span>2026 · 杭州 · 江湖雪夜 · 圣诞特辑</p>
           <div class="hero__title-wrap">
             <h1 class="hero__title">
               <span>雪落江湖</span>
@@ -236,9 +249,9 @@
             </h1>
             <span class="hero__stamp" aria-hidden="true"><span>为</span><span>你</span><span>而</span><span>来</span></span>
           </div>
-          <p class="hero__lead">今夜，<span data-bind="place">汴京</span>下了一场很大的雪。<br>不论副本与日常，只管收下这一整座城的浪漫。</p>
+          <p class="hero__lead">今夜，<span data-bind="place">杭州</span>下了一场很大的雪。<br>断桥、西湖、整座城，都替我把浪漫铺好了。</p>
           <div class="hero__actions">
-            <a class="btn btn--gold" href="#memories">
+            <a class="btn btn--gold" href="#hangzhou">
               拆开这份奇遇
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
             </a>
@@ -259,6 +272,15 @@
                 <svg class="globe__scene" viewBox="0 0 300 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
                   <path d="M0 94 C 40 72 70 80 100 94 C 130 108 160 98 190 76 C 220 54 250 66 300 86 L300 160 L0 160 Z" fill="#12384b"/>
                   <path d="M0 120 C 40 102 80 110 120 122 C 170 136 220 114 300 106 L300 160 L0 160 Z" fill="#0a2333"/>
+                  <!-- 远山塔影 -->
+                  <g transform="translate(238 60)" fill="#0c2a3b">
+                    <path d="M-1 -9 H1 V22 H-1 Z"/>
+                    <path d="M-6 2 L0 -5 L6 2 Z"/>
+                    <path d="M-7 8 L0 1 L7 8 Z"/>
+                    <path d="M-8 14 L0 7 L8 14 Z"/>
+                    <rect x="-5" y="14" width="10" height="9"/>
+                    <rect x="-1.6" y="17" width="3.2" height="5" fill="#f3cf95" opacity=".8"/>
+                  </g>
                   <!-- 小圣诞树 -->
                   <g transform="translate(72 94)">
                     <rect x="-2.5" y="34" width="5" height="12" fill="#2a1a17"/>
@@ -278,31 +300,66 @@
                     <rect x="-3" y="23" width="6" height="6" fill="#f0c98a" opacity=".85"/>
                   </g>
                   <path d="M0 144 C 40 128 80 134 120 142 C 170 152 220 138 300 132 L300 160 L0 160 Z" fill="#dbe7ec" opacity=".92"/>
+                  <!-- 雪中短桥 -->
+                  <g>
+                    <path d="M104 150 Q 156 112 208 150 L208 155 Q 156 119 104 155 Z" fill="#f4fafc"/>
+                    <path d="M104 155 Q 156 119 208 155" fill="none" stroke="#7da0b3" stroke-width="1.6" opacity=".7"/>
+                    <g fill="#12384b"><rect x="128" y="132" width="2.6" height="8"/><rect x="154" y="123" width="2.6" height="8"/><rect x="180" y="132" width="2.6" height="8"/></g>
+                    <g fill="#ffffff"><circle cx="129.3" cy="131" r="2"/><circle cx="155.3" cy="122" r="2"/><circle cx="181.3" cy="131" r="2"/></g>
+                  </g>
                 </svg>
                 <span class="globe__snow" id="globeSnow" aria-hidden="true"></span>
                 <span class="globe__shine" aria-hidden="true"></span>
               </span>
-              <span class="snowglobe__base"><span class="snowglobe__plate">江湖 · 雪夜</span></span>
+              <span class="snowglobe__base"><span class="snowglobe__plate">杭州 · 雪夜</span></span>
             </span>
           </button>
           <p class="snowglobe__hint">摇一摇，雪会落得更认真</p>
         </div>
       </div>
 
-      <a class="scroll-cue" href="#memories" aria-label="向下浏览，前往同行录">
+      <a class="scroll-cue" href="#hangzhou" aria-label="向下浏览，前往杭州四景">
         <span class="scroll-cue__line" aria-hidden="true"></span>
         往下走，雪更深
       </a>
     </section>
 
-    <!-- 卷一 · 同行录 -->
+    <!-- 卷一 · 杭州四景 -->
+    <section class="section section--scenes" id="hangzhou">
+      <div class="scenes-bg" aria-hidden="true">
+        <span class="scenes-bg__glow scenes-bg__glow--gold"></span>
+        <span class="scenes-bg__glow scenes-bg__glow--red"></span>
+      </div>
+      <div class="container">
+        <header class="section-head section-head--center reveal">
+          <p class="chapter chapter--dark"><span>卷一</span> 杭州四景</p>
+          <h2>把杭州的雪，<br><span class="nowrap">一景一景</span><span class="nowrap">点给你看。</span></h2>
+          <p class="section-lead">断桥、三潭、灵隐、河坊街——点一盏灯，亮一景。四景都亮起来，这座城的雪夜才算完整。</p>
+        </header>
+
+        <div class="scenes-meter reveal">
+          <span>已点亮 <strong id="sceneCount">0</strong> / 4 盏灯</span>
+          <span class="scenes-dots" id="sceneDots" aria-hidden="true"></span>
+          <span class="scenes-meter__hint">轻点景窗，为杭州点灯</span>
+        </div>
+
+        <div class="scene-grid" id="sceneGrid"></div>
+
+        <div class="scenes-reward" id="sceneReward" hidden>
+          <span class="seal-stamp seal-stamp--gold" aria-hidden="true">亮</span>
+          <p>四景皆亮，杭州的雪夜才算完整。<strong>其实点亮它们的不是灯，是想和你一起看遍杭州的念想。</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 卷二 · 同行录 -->
     <section class="section section--memories" id="memories">
       <div class="container">
         <div class="paper-sheet">
           <header class="section-head reveal">
-            <p class="chapter"><span>卷一</span> 同行录</p>
+            <p class="chapter"><span>卷二</span> 同行录</p>
             <h2>江湖很大，<br>幸好同行的人是你。</h2>
-            <p class="section-lead">点一下，把属于我们的江湖印记一枚一枚点亮。哪一条还没做过，就当作下一次的约定。</p>
+            <p class="section-lead">从断桥的雪到苏堤的柳，点一下，把属于我们的杭州印记一枚一枚点亮。哪一条还没做过，就当作下一次的约定。</p>
           </header>
 
           <div class="seal-board">
@@ -313,14 +370,14 @@
             <div class="memory-grid" id="memoryGrid"></div>
             <div class="memory-reward" id="memoryReward" hidden>
               <span class="seal-stamp" aria-hidden="true">满</span>
-              <p>八枚印记已集齐。其实江湖再大，也不如一句：<strong>有你同行，甚好。</strong></p>
+              <p>八枚印记已集齐。其实杭州再美，也不如一句：<strong>有你同行，甚好。</strong></p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 卷二 · 奇遇签 -->
+    <!-- 卷三 · 奇遇签 -->
     <section class="section section--fortune" id="fortune">
       <div class="fortune-bg" aria-hidden="true">
         <span class="fortune-bg__glow fortune-bg__glow--gold"></span>
@@ -328,9 +385,9 @@
       </div>
       <div class="container">
         <header class="section-head section-head--center reveal">
-          <p class="chapter chapter--dark"><span>卷二</span> 奇遇签</p>
+          <p class="chapter chapter--dark"><span>卷三</span> 奇遇签</p>
           <h2>摇一支签，<br>问一问今夜的运气。</h2>
-          <p class="section-lead">心里默念一件小事，再轻轻摇一摇签筒。六支好签，每一支都站在你这边。</p>
+          <p class="section-lead">心里默念一件小事，再轻轻摇一摇签筒。六支从西湖边求来的好签，每一支都站在你这边。</p>
         </header>
 
         <div class="fortune-layout">
@@ -378,7 +435,7 @@
       </div>
     </section>
 
-    <!-- 卷三 · 圣诞礼匣 -->
+    <!-- 卷四 · 圣诞礼匣 -->
     <section class="section section--gifts" id="gifts">
       <svg class="string-lights" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 18 Q 360 112 720 44 T 1440 38" fill="none" stroke="#3d4a46" stroke-width="2"/>
@@ -401,9 +458,9 @@
 
       <div class="container">
         <header class="section-head section-head--center reveal">
-          <p class="chapter chapter--dark"><span>卷三</span> 圣诞礼匣</p>
+          <p class="chapter chapter--dark"><span>卷四</span> 圣诞礼匣</p>
           <h2>六只礼匣，<br><span class="nowrap">装满说不出口的</span><span class="nowrap">偏心。</span></h2>
-          <p class="section-lead">每一只都藏着一份可以兑现的小礼物。点开它，再收进你的礼袋。</p>
+          <p class="section-lead">从杭州的雪一路送到你手边，每一只都藏着一份可以兑现的小礼物。点开它，再收进你的礼袋。</p>
         </header>
 
         <div class="gift-meter reveal" aria-hidden="true">
@@ -417,7 +474,7 @@
       </div>
     </section>
 
-    <!-- 卷四 · 心笺 -->
+    <!-- 卷五 · 心笺 -->
     <section class="section section--letter" id="letter">
       <div class="letter-bg" aria-hidden="true">
         <span class="letter-bg__moon"></span>
@@ -425,7 +482,7 @@
       </div>
       <div class="container">
         <header class="section-head section-head--center reveal">
-          <p class="chapter chapter--dark"><span>卷四</span> 心笺</p>
+          <p class="chapter chapter--dark"><span>卷五</span> 心笺</p>
           <h2>雪会停，<br><span class="nowrap">但有些话</span><span class="nowrap">想慢慢说给你听。</span></h2>
         </header>
 
@@ -446,7 +503,7 @@
           <p class="letter-salutation">亲爱的 <span data-bind="to">小玉晗</span>：</p>
           <div class="letter-body" id="letterBody"></div>
           <p class="letter-sign">—— <span data-bind="from">小瑾宸</span></p>
-          <p class="letter-date">2026 · 圣诞夜 · 于 <span data-bind="place">汴京</span></p>
+          <p class="letter-date">2026 · 圣诞夜 · 于 <span data-bind="place">杭州</span></p>
           <span class="letter-seal" aria-hidden="true">安</span>
         </article>
 
@@ -462,8 +519,8 @@
   </main>
 
   <footer class="footer">
-    <p class="footer__quote">“愿你三冬暖，愿你春不寒；<br>愿你天黑有灯，下雨有伞。”</p>
-    <p class="footer__sub">FOR THE ONE IN THE JIANGHU · 逆水寒手游 · 2026 CHRISTMAS</p>
+    <p class="footer__quote">“愿断桥的雪落在你肩头，都是温柔；<br>愿你被这世界，认真偏爱。”</p>
+    <p class="footer__sub">FOR THE ONE IN THE JIANGHU · 杭州 · 逆水寒手游 · 2026 CHRISTMAS</p>
     <div class="footer__actions">
       <button class="footer__link" id="customizeBtnFooter" type="button">为她定制这份惊喜</button>
       <button class="footer__link" id="replayBtnFooter" type="button">重新体验</button>
@@ -509,7 +566,7 @@
         </label>
         <label class="field">
           <span>江湖地名</span>
-          <input id="fieldPlace" name="place" type="text" maxlength="8" autocomplete="off" placeholder="例如：汴京">
+          <input id="fieldPlace" name="place" type="text" maxlength="8" autocomplete="off" placeholder="例如：杭州">
         </label>
         <label class="field">
           <span>信纸正文</span>
