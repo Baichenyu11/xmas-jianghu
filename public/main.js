@@ -638,11 +638,18 @@
   let profile = normalizeProfile(Object.assign({}, DEFAULTS, readJSON(STORAGE.profile) || {}));
 
   /* ========================================================================
-     访问模式：gift（收到专属链接的人）/ editor（寄信人，带编辑口令）/ gate（其余人）
+     访问模式：gift（收到专属链接的人）/ waiting（专属链接已生效但未到启封时间）
+     / editor（寄信人，带编辑口令）/ gate（其余人）
      源码里只放口令的 SHA-256，不放明文，光看页面源码猜不出口令
      ======================================================================== */
 
   const EDIT_KEY_HASH = 'b581a4c5245399489bd443f52b3b77a7d16e8941986434a8404583f8c59ee6e9';
+  // 启封时间：北京时间 2026-12-25 00:00:00（UTC 2026-12-24 16:00），此前专属链接只看到倒计时页
+  const UNLOCK_AT = Date.parse('2026-12-24T16:00:00Z');
+
+  function isBeforeUnlock() {
+    return Date.now() < UNLOCK_AT;
+  }
 
   function sha256Hex(text) {
     try {
@@ -696,6 +703,7 @@
   function applyAccessMode(nextMode) {
     accessMode = nextMode;
     rootEl.classList.toggle('is-gift', accessMode === 'gift');
+    rootEl.classList.toggle('is-waiting', accessMode === 'waiting');
     rootEl.classList.toggle('is-editor', accessMode === 'editor');
     rootEl.classList.toggle('is-gate', accessMode === 'gate');
     rootEl.classList.remove('is-pending');
@@ -706,16 +714,56 @@
       if (accessMode === 'editor') btn.removeAttribute('hidden');
       else btn.setAttribute('hidden', '');
     });
-    if (accessMode === 'gate') {
+    if (accessMode === 'gate' || accessMode === 'waiting') {
       document.title = '雪夜奇遇 · 江湖雪夜';
       document.body.classList.add('is-locked');
     }
   }
 
   function resolveAccessMode() {
-    if (giftLinkApplied) return Promise.resolve('gift');
-    if (!editKey) return Promise.resolve('gate');
-    return sha256Hex(editKey).then((hex) => (hex && hex === EDIT_KEY_HASH ? 'editor' : 'gate'));
+    const giftMode = () => (isBeforeUnlock() ? 'waiting' : 'gift');
+    if (editKey) {
+      return sha256Hex(editKey).then((hex) => {
+        if (hex && hex === EDIT_KEY_HASH) return 'editor';
+        return giftLinkApplied ? giftMode() : 'gate';
+      });
+    }
+    if (giftLinkApplied) return Promise.resolve(giftMode());
+    return Promise.resolve('gate');
+  }
+
+  /* 启封倒计时：未到 UNLOCK_AT 时每秒刷新，到点自动进入礼物页 */
+  let countdownTimer = null;
+
+  function renderCountdown() {
+    const remain = Math.max(0, UNLOCK_AT - Date.now());
+    const total = Math.floor(remain / 1000);
+    const parts = {
+      cdDays: Math.floor(total / 86400),
+      cdHours: Math.floor((total % 86400) / 3600),
+      cdMins: Math.floor((total % 3600) / 60),
+      cdSecs: total % 60,
+    };
+    Object.keys(parts).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(parts[id]).padStart(2, '0');
+    });
+    return remain;
+  }
+
+  function startWaiting() {
+    const tick = () => {
+      if (renderCountdown() > 0) return;
+      window.clearInterval(countdownTimer);
+      countdownTimer = null;
+      applyAccessMode('gift');
+      window.scrollTo(0, 0);
+      init();
+    };
+    tick();
+    if (countdownTimer === null && accessMode === 'waiting') {
+      countdownTimer = window.setInterval(tick, 1000);
+    }
   }
 
   function buildShareLink(data) {
@@ -2768,7 +2816,11 @@
      启动
      ======================================================================== */
 
+  let pageInited = false;
+
   function init() {
+    if (pageInited) return;
+    pageInited = true;
     applyProfile();
     initGlobeSnow();
     renderScenes();
@@ -2782,10 +2834,14 @@
     initObservers();
   }
 
-  // 先判定访问模式：门页不初始化正页内容，专属链接与编辑模式才进入完整站点
+  // 先判定访问模式：门页/启封前倒计时页不初始化正页内容，专属链接（到点后）与编辑模式才进入完整站点
   resolveAccessMode().then((nextMode) => {
     applyAccessMode(nextMode);
     if (nextMode === 'gate') return;
+    if (nextMode === 'waiting') {
+      startWaiting();
+      return;
+    }
     init();
   });
 })();

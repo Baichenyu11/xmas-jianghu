@@ -3097,7 +3097,17 @@ html.is-gate body > *:not(.gate):not(#snowCanvas):not(script) {
   display: none !important;
 }
 
-html.is-gate .gate {
+/* 启封前（专属链接已生效但未到启封时间）同样只留飘雪与倒计时这一屏 */
+html.is-waiting body {
+  overflow: hidden;
+}
+
+html.is-waiting body > *:not(.gate):not(#snowCanvas):not(script) {
+  display: none !important;
+}
+
+html.is-gate #gate,
+html.is-waiting #waiting {
   position: relative;
   z-index: 6;
   display: flex;
@@ -3183,6 +3193,60 @@ html.is-pending body > *:not(#snowCanvas):not(script) {
   line-height: 1.85;
   letter-spacing: 0.03em;
   text-wrap: balance;
+}
+
+/* 启封前倒计时页 */
+.gate__seal--waiting {
+  background: radial-gradient(circle at 34% 28%, #7ea7c9 0%, #44749b 46%, #223f5b 100%);
+  box-shadow:
+    0 0 0 7px rgba(68, 116, 155, 0.14),
+    0 0 0 8px rgba(226, 178, 110, 0.22),
+    0 18px 34px rgba(0, 0, 0, 0.45),
+    inset 0 2px 5px rgba(255, 255, 255, 0.2),
+    inset 0 -6px 12px rgba(10, 24, 40, 0.42);
+}
+
+.gate--waiting .gate__text {
+  margin-bottom: 26px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, 330px);
+  margin: 0 auto 24px;
+}
+
+.countdown__cell {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 11px 4px 8px;
+  border: 1px solid rgba(226, 178, 110, 0.26);
+  border-radius: 10px;
+  background: rgba(6, 17, 28, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.countdown__cell b {
+  color: #fbe9c8;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 5.6vw, 1.65rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.countdown__cell span {
+  color: rgba(226, 178, 110, 0.72);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  line-height: 1;
 }
 
 /* --------------------------------------------------------------------------

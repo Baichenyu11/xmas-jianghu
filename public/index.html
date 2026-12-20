@@ -14,17 +14,18 @@
       var root = document.documentElement;
       root.classList.add('js');
       // 访问模式预判，避免首屏闪烁：
-      // - 带专属参数（?d= 或 ?to=…）：先按礼物模式隐藏编辑入口
       // - 带编辑口令（?edit=…）：先藏起内容，等主脚本校验通过再展示编辑模式
+      // - 带专属参数（?d= 或 ?to=…）：启封时间（北京时间 2026-12-25 00:00）前只显示倒计时页，之后按礼物模式隐藏编辑入口
       // - 什么参数都没有：直接进「门页」，只给一句安静的提示，不展示正页
       try {
+        var UNLOCK_AT = Date.parse('2026-12-24T16:00:00Z');
         var params = new URLSearchParams(window.location.search);
         var hasGift = ['d', 'to', 'from', 'place', 'quote'].some(function (key) {
           var value = params.get(key);
           return !!(value && value.trim());
         });
-        if (hasGift) root.classList.add('is-gift');
-        else if (params.get('edit')) root.classList.add('is-pending');
+        if (params.get('edit')) root.classList.add('is-pending');
+        else if (hasGift) root.classList.add(Date.now() < UNLOCK_AT ? 'is-waiting' : 'is-gift');
         else root.classList.add('is-gate');
       } catch (err) {
         root.classList.add('is-gate');
@@ -654,6 +655,23 @@
       <h1 class="gate__title" id="gateTitle"><span class="nowrap">这封信，</span><br><span class="nowrap">只寄给一个人</span></h1>
       <p class="gate__text">没有那片专属的雪花引路，<br>这里只有一场安静的夜雪。</p>
       <p class="gate__hint">如果你收到了那封雪夜来信，<br>请用收到的那条链接或二维码打开。</p>
+    </div>
+  </section>
+
+  <!-- 启封前：专属链接/二维码已生效，但还没到启封时间，只显示倒计时这一屏 -->
+  <section class="gate gate--waiting" id="waiting" aria-labelledby="waitingTitle">
+    <div class="gate__inner">
+      <p class="gate__eyebrow">A LETTER IN THE SNOW</p>
+      <div class="gate__seal gate__seal--waiting" aria-hidden="true"><span>待</span></div>
+      <h1 class="gate__title" id="waitingTitle"><span class="nowrap">这封信，</span><br><span class="nowrap">还压在圣诞的雪里</span></h1>
+      <p class="gate__text">等雪再落满一次断桥，<br>它就会自己走到你面前。</p>
+      <div class="countdown" id="countdown" role="timer" aria-label="距启封还有">
+        <div class="countdown__cell"><b id="cdDays">00</b><span>天</span></div>
+        <div class="countdown__cell"><b id="cdHours">00</b><span>时</span></div>
+        <div class="countdown__cell"><b id="cdMins">00</b><span>分</span></div>
+        <div class="countdown__cell"><b id="cdSecs">00</b><span>秒</span></div>
+      </div>
+      <p class="gate__hint">2026 年 12 月 25 日 · 零点启封<br>到时间后，打开同一条链接或二维码就好。</p>
     </div>
   </section>
 
