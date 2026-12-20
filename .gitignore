@@ -1,0 +1,4 @@
+# 本地部署产物与记录，不需要进仓库
+.deploy/
+*.zip
+site.json

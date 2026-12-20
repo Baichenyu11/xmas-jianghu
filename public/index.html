@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="一份为她准备的圣诞江湖惊喜：雪夜、奇遇签、圣诞礼匣、一封心笺，还有一张可以带走的专属贺卡。">
+  <meta name="theme-color" content="#06111c">
+  <title>圣诞奇遇 · 江湖雪夜</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // 通过专属链接（?d= 或 ?to= 等）打开时，先隐藏「为她定制」入口，避免收礼人看到编辑按钮
+    try {
+      var giftParams = new URLSearchParams(window.location.search);
+      if (['d', 'to', 'from', 'place', 'quote'].some(function (k) { return giftParams.has(k); })) {
+        document.documentElement.classList.add('is-gift');
+      }
+    } catch (e) { /* ignore */ }
+  </script>
+</head>
+<body class="is-locked">
+
+  <!-- 内联图标库 -->
+  <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.5 9.5 6 12l-2.5 2.5M20.5 9.5 18 12l2.5 2.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4.2-6-4.2-6-1.2S10 8 12 8Zm0 0c2-4.2 6-4.2 6-1.2S14 8 12 8Z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+      <symbol id="i-star4" viewBox="0 0 24 24"><path d="M12 2c.8 6.2 3 8.4 9 10-6 1.6-8.2 3.8-9 10-.8-6.2-3-8.4-9-10 6-1.6 8.2-3.8 9-10Z"/></symbol>
+      <symbol id="i-letter" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+      <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 3.5h6v6L9 21l-6-6L14.5 3.5ZM14 10 5 19M17.5 6.5l-2 2M4 20l1.5-1.5"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4V8Z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 18h11a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6-1.4A4.7 4.7 0 0 0 6 18Z"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6ZM9 4v14M15 6v14"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5ZM8 9h8M8 12h5"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/></symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8ZM17 10h2a3 3 0 0 1 0 6h-2M8 3v2M12 2v3M16 3v2"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 9-13h-6V2Z"/></symbol>
+      <symbol id="i-heart-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M12 13s-3-1.8-3-3.7A1.8 1.8 0 0 1 12 8a1.8 1.8 0 0 1 3 1.3C15 11.2 12 13 12 13Z"/></symbol>
+      <symbol id="i-wish" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.9L12 3Z"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.5C19 15.6 12 20 12 20Z"/><path d="M19 2v4M17 4h4M5 2v3M3.5 3.5h3"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 全屏飘雪 -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- 序 · 启封 -->
+  <section class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro__inner">
+      <p class="intro__eyebrow">A CHRISTMAS GIFT FROM THE JIANGHU</p>
+
+      <div class="envelope" id="introEnvelope">
+        <div class="envelope__letter" aria-hidden="true">
+          <span class="envelope__to">致</span>
+          <strong data-bind="to">小玉晗</strong>
+          <span class="envelope__salute">展信安</span>
+        </div>
+        <div class="envelope__base"></div>
+        <div class="envelope__flap"></div>
+        <button class="wax-seal" id="openSeal" type="button" aria-label="拆开信封">
+          <span>启</span>
+        </button>
+      </div>
+
+      <h1 class="intro__title" id="introTitle">有一场雪，只为你落下</h1>
+      <p class="intro__desc">来自 <span data-bind="place">汴京</span> 的圣诞奇遇，已经候在门外。</p>
+      <button class="btn btn--gold" id="enterBtn" type="button">
+        轻启信封
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </button>
+      <p class="intro__hint">建议开启声音 · 约 3 分钟 · 请慢慢拆</p>
+    </div>
+  </section>
+
+  <noscript>
+    <style>
+      .intro { display: none !important; }
+      body.is-locked { overflow: auto !important; }
+    </style>
+    <p class="noscript">这份圣诞惊喜需要开启 JavaScript 才能拆开，请换一个浏览器再试试。</p>
+  </noscript>
+
+  <!-- 顶部导航 -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top" aria-label="雪夜奇遇，回到顶部">
+      <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-snow"></use></svg>
+      <span class="brand__name">雪夜奇遇</span>
+    </a>
+
+    <nav class="nav" aria-label="章节导航">
+      <a href="#memories" data-nav="memories">同行录</a>
+      <a href="#fortune" data-nav="fortune">奇遇签</a>
+      <a href="#gifts" data-nav="gifts">圣诞礼匣</a>
+      <a href="#letter" data-nav="letter">心笺</a>
+    </nav>
+
+    <div class="topbar__actions">
+      <button class="pill-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="开启背景音乐">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="pill-btn__label">雪夜留声</span>
+      </button>
+      <button class="pill-btn" id="customizeBtn" type="button" aria-label="定制这份惊喜">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gift"></use></svg>
+        <span class="pill-btn__label">为她定制</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 首屏 -->
+    <section class="hero" id="top">
+      <div class="hero__scene" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#040d17"/>
+              <stop offset="0.42" stop-color="#0a2132"/>
+              <stop offset="0.76" stop-color="#183b4b"/>
+              <stop offset="1" stop-color="#2a4c57"/>
+            </linearGradient>
+            <radialGradient id="moonGlowH" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffe9be" stop-opacity="0.55"/>
+              <stop offset="0.35" stop-color="#f3c98a" stop-opacity="0.2"/>
+              <stop offset="1" stop-color="#f3c98a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="snowBankH" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b7ced9" stop-opacity="0.6"/>
+              <stop offset="1" stop-color="#3f5c6b" stop-opacity="0.25"/>
+            </linearGradient>
+            <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="18"/>
+            </filter>
+          </defs>
+
+          <rect width="1440" height="900" fill="url(#skyGrad)"/>
+
+          <g fill="#f8eedb">
+            <circle cx="90" cy="112" r="1.6" opacity=".55"/><circle cx="210" cy="74" r="1.1" opacity=".4"/>
+            <circle cx="332" cy="150" r="1.4" opacity=".5"/><circle cx="452" cy="92" r="1.8" opacity=".65"/>
+            <circle cx="560" cy="170" r="1" opacity=".35"/><circle cx="668" cy="68" r="1.5" opacity=".55"/>
+            <circle cx="760" cy="130" r="1.1" opacity=".4"/><circle cx="836" cy="56" r="1.8" opacity=".65"/>
+            <circle cx="936" cy="112" r="1" opacity=".4"/><circle cx="1010" cy="64" r="1.4" opacity=".5"/>
+            <circle cx="1196" cy="84" r="1.6" opacity=".55"/><circle cx="1288" cy="150" r="1.1" opacity=".4"/>
+            <circle cx="1362" cy="94" r="1.8" opacity=".6"/><circle cx="1408" cy="210" r="1.2" opacity=".4"/>
+            <circle cx="1300" cy="256" r="1.4" opacity=".45"/><circle cx="1170" cy="312" r="1" opacity=".32"/>
+            <circle cx="980" cy="250" r="1.2" opacity=".35"/><circle cx="874" cy="336" r="1" opacity=".3"/>
+            <circle cx="260" cy="242" r="1.2" opacity=".35"/><circle cx="150" cy="318" r="1.5" opacity=".4"/>
+            <circle cx="420" cy="268" r="1" opacity=".3"/><circle cx="140" cy="212" r="1.1" opacity=".3"/>
+          </g>
+
+          <circle cx="1092" cy="176" r="290" fill="url(#moonGlowH)"/>
+          <circle cx="1092" cy="176" r="94" fill="#f8e6c4" opacity=".94"/>
+          <circle cx="1092" cy="176" r="94" fill="none" stroke="#fff6e2" stroke-opacity=".4" stroke-width="1.5"/>
+          <circle cx="1064" cy="148" r="18" fill="#d9bb8c" opacity=".22"/>
+          <circle cx="1122" cy="198" r="25" fill="#d9bb8c" opacity=".16"/>
+          <ellipse cx="1010" cy="214" rx="150" ry="12" fill="#d9e6ea" opacity=".10" filter="url(#softBlur)"/>
+          <ellipse cx="1180" cy="130" rx="130" ry="10" fill="#d9e6ea" opacity=".08" filter="url(#softBlur)"/>
+
+          <!-- 远山与塔 -->
+          <path d="M0 600 C 110 555 210 548 310 586 C 410 624 480 690 590 652 C 700 614 770 522 890 548 C 1000 572 1080 660 1210 632 C 1300 614 1370 582 1440 562 L1440 900 L0 900 Z" fill="#153a4b" opacity=".8"/>
+          <g transform="translate(628 540)" fill="#0a2333" opacity=".92">
+            <path d="M-1.5 -16 H1.5 V12 H-1.5 Z"/>
+            <path d="M-26 26 Q-10 28 -4 12 Q0 22 4 12 Q10 28 26 26 L18 32 H-18 Z"/>
+            <rect x="-15" y="32" width="30" height="24"/>
+            <path d="M-21 56 Q-8 58 -3 44 Q0 52 3 44 Q8 58 21 56 L15 62 H-15 Z"/>
+            <rect x="-12" y="62" width="24" height="22"/>
+            <path d="M-17 84 Q-7 86 -2 74 Q0 80 2 74 Q7 86 17 84 L12 90 H-12 Z"/>
+            <rect x="-9" y="90" width="18" height="24"/>
+            <rect x="-14" y="114" width="28" height="6" rx="2"/>
+            <rect x="-3" y="38" width="6" height="10" rx="1" fill="#f0c98a" opacity=".8"/>
+            <rect x="-2" y="68" width="4" height="8" rx="1" fill="#f0c98a" opacity=".7"/>
+          </g>
+
+          <!-- 中景山与亭 -->
+          <path d="M0 705 C 130 660 250 648 380 690 C 500 728 590 770 710 730 C 830 690 900 630 1030 636 C 1140 642 1230 724 1350 710 C 1390 706 1420 696 1440 690 L1440 900 L0 900 Z" fill="#0c2839"/>
+          <ellipse cx="560" cy="690" rx="240" ry="24" fill="#cfe6ee" opacity=".12" filter="url(#softBlur)"/>
+          <ellipse cx="1260" cy="730" rx="200" ry="20" fill="#cfe6ee" opacity=".08" filter="url(#softBlur)"/>
+          <g transform="translate(1062 540)">
+            <ellipse cx="0" cy="64" rx="40" ry="34" fill="#e2b26e" opacity=".2" filter="url(#softBlur)"/>
+            <g fill="#061825">
+              <circle cx="0" cy="10" r="3.5"/>
+              <rect x="-2.5" y="10" width="5" height="16"/>
+              <path d="M-46 36 Q-24 38 -13 24 Q0 35 13 24 Q24 38 46 36 L37 43 H-37 Z"/>
+              <rect x="-30" y="43" width="60" height="30"/>
+              <path d="M-64 82 Q-36 84 -20 64 Q0 80 20 64 Q36 84 64 82 L52 91 H-52 Z"/>
+              <rect x="-44" y="91" width="88" height="30"/>
+              <rect x="-52" y="121" width="104" height="8" rx="2"/>
+              <rect x="-43" y="96" width="6" height="25"/>
+              <rect x="37" y="96" width="6" height="25"/>
+            </g>
+            <g fill="#f3cf95">
+              <rect x="-5" y="51" width="10" height="15" rx="2"/>
+              <rect x="-9" y="100" width="18" height="20" rx="2"/>
+            </g>
+            <g fill="#e9b977" opacity=".75">
+              <rect x="-35" y="101" width="5" height="13" rx="1"/>
+              <rect x="30" y="101" width="5" height="13" rx="1"/>
+            </g>
+          </g>
+
+          <!-- 近景山与雪坡 -->
+          <path d="M0 792 C 170 754 330 770 500 800 C 660 828 800 802 960 772 C 1110 744 1270 752 1440 790 L1440 900 L0 900 Z" fill="#071a27"/>
+          <path d="M0 862 C 220 826 430 844 630 864 C 860 886 1100 848 1440 822 L1440 900 L0 900 Z" fill="url(#snowBankH)"/>
+          <path d="M0 862 C 220 826 430 844 630 864 C 860 886 1100 848 1440 822" fill="none" stroke="#e6f1f5" stroke-opacity=".22" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="lanterns" aria-hidden="true">
+        <div class="lantern lantern--one">
+          <span class="lantern__string"></span>
+          <span class="lantern__body"></span>
+          <span class="lantern__tassel"></span>
+        </div>
+        <div class="lantern lantern--two">
+          <span class="lantern__string"></span>
+          <span class="lantern__body"></span>
+          <span class="lantern__tassel"></span>
+        </div>
+      </div>
+
+      <div class="hero__content">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow"><span class="eyebrow__line"></span>2026 · 江湖雪夜 · 圣诞特辑</p>
+          <div class="hero__title-wrap">
+            <h1 class="hero__title">
+              <span>雪落江湖</span>
+              <em>恰逢圣诞</em>
+            </h1>
+            <span class="hero__stamp" aria-hidden="true"><span>为</span><span>你</span><span>而</span><span>来</span></span>
+          </div>
+          <p class="hero__lead">今夜，<span data-bind="place">汴京</span>下了一场很大的雪。<br>不论副本与日常，只管收下这一整座城的浪漫。</p>
+          <div class="hero__actions">
+            <a class="btn btn--gold" href="#memories">
+              拆开这份奇遇
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+            <button class="btn btn--ghost" id="heroMusicBtn" type="button">听，雪落的声音</button>
+          </div>
+          <p class="hero__meta">
+            <span>TO · <b data-bind="to">小玉晗</b></span>
+            <span>FROM · <b data-bind="from">小瑾宸</b></span>
+          </p>
+        </div>
+
+        <div class="hero__aside">
+          <button class="snowglobe" id="snowglobe" type="button" aria-label="摇一摇水晶球，让雪落下来">
+            <span class="snowglobe__inner">
+              <span class="snowglobe__glass">
+                <span class="globe__sky"></span>
+                <span class="globe__moon"></span>
+                <svg class="globe__scene" viewBox="0 0 300 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                  <path d="M0 94 C 40 72 70 80 100 94 C 130 108 160 98 190 76 C 220 54 250 66 300 86 L300 160 L0 160 Z" fill="#12384b"/>
+                  <path d="M0 120 C 40 102 80 110 120 122 C 170 136 220 114 300 106 L300 160 L0 160 Z" fill="#0a2333"/>
+                  <!-- 小圣诞树 -->
+                  <g transform="translate(72 94)">
+                    <rect x="-2.5" y="34" width="5" height="12" fill="#2a1a17"/>
+                    <path d="M0 0 L-13 20 H-7 L-19 38 H19 L7 20 H13 Z" fill="#1f5a49"/>
+                    <path d="M0 0 L-13 20 H-7 L-19 38 H19 L7 20 H13 Z" fill="none" stroke="#8bc0a4" stroke-opacity=".35" stroke-width="1"/>
+                    <circle cx="0" cy="-2" r="2.6" fill="#f3cf95"/>
+                    <circle cx="-7" cy="14" r="1.6" fill="#e2b26e"/><circle cx="6" cy="22" r="1.6" fill="#d9554b"/>
+                    <circle cx="-9" cy="31" r="1.6" fill="#e2b26e"/><circle cx="8" cy="33" r="1.6" fill="#f3cf95"/>
+                  </g>
+                  <!-- 雪中亭 -->
+                  <g transform="translate(212 74)" fill="#061722">
+                    <path d="M-24 14 Q-12 15 -7 5 Q0 13 7 5 Q12 15 24 14 L19 18 H-19 Z"/>
+                    <rect x="-11" y="18" width="22" height="14"/>
+                    <path d="M-16 32 Q-8 33 -4 24 Q0 31 4 24 Q8 33 16 32 L12 36 H-12 Z"/>
+                    <rect x="-8" y="32" width="16" height="12"/>
+                    <rect x="-4" y="36" width="8" height="5" fill="#f0c98a"/>
+                    <rect x="-3" y="23" width="6" height="6" fill="#f0c98a" opacity=".85"/>
+                  </g>
+                  <path d="M0 144 C 40 128 80 134 120 142 C 170 152 220 138 300 132 L300 160 L0 160 Z" fill="#dbe7ec" opacity=".92"/>
+                </svg>
+                <span class="globe__snow" id="globeSnow" aria-hidden="true"></span>
+                <span class="globe__shine" aria-hidden="true"></span>
+              </span>
+              <span class="snowglobe__base"><span class="snowglobe__plate">江湖 · 雪夜</span></span>
+            </span>
+          </button>
+          <p class="snowglobe__hint">摇一摇，雪会落得更认真</p>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#memories" aria-label="向下浏览，前往同行录">
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+        往下走，雪更深
+      </a>
+    </section>
+
+    <!-- 卷一 · 同行录 -->
+    <section class="section section--memories" id="memories">
+      <div class="container">
+        <div class="paper-sheet">
+          <header class="section-head reveal">
+            <p class="chapter"><span>卷一</span> 同行录</p>
+            <h2>江湖很大，<br>幸好同行的人是你。</h2>
+            <p class="section-lead">点一下，把属于我们的江湖印记一枚一枚点亮。哪一条还没做过，就当作下一次的约定。</p>
+          </header>
+
+          <div class="seal-board">
+            <div class="seal-board__top">
+              <div class="progress-text">已点亮 <strong id="memoryCount">0</strong> / 8 枚印记</div>
+              <div class="seal-progress" aria-hidden="true"><span id="memoryBar"></span></div>
+            </div>
+            <div class="memory-grid" id="memoryGrid"></div>
+            <div class="memory-reward" id="memoryReward" hidden>
+              <span class="seal-stamp" aria-hidden="true">满</span>
+              <p>八枚印记已集齐。其实江湖再大，也不如一句：<strong>有你同行，甚好。</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 卷二 · 奇遇签 -->
+    <section class="section section--fortune" id="fortune">
+      <div class="fortune-bg" aria-hidden="true">
+        <span class="fortune-bg__glow fortune-bg__glow--gold"></span>
+        <span class="fortune-bg__glow fortune-bg__glow--red"></span>
+      </div>
+      <div class="container">
+        <header class="section-head section-head--center reveal">
+          <p class="chapter chapter--dark"><span>卷二</span> 奇遇签</p>
+          <h2>摇一支签，<br>问一问今夜的运气。</h2>
+          <p class="section-lead">心里默念一件小事，再轻轻摇一摇签筒。六支好签，每一支都站在你这边。</p>
+        </header>
+
+        <div class="fortune-layout">
+          <div class="fortune-stage reveal">
+            <div class="fortune-glow" aria-hidden="true"></div>
+            <button class="tube" id="fortuneTube" type="button" aria-label="摇一摇签筒，抽取一支奇遇签">
+              <span class="tube__sticks" aria-hidden="true">
+                <i style="--rot:-21deg"></i><i style="--rot:-14deg"></i><i style="--rot:-7deg"></i>
+                <i style="--rot:0deg"></i><i style="--rot:7deg"></i><i style="--rot:14deg"></i><i style="--rot:21deg"></i>
+              </span>
+              <span class="tube__body" aria-hidden="true"><span class="tube__plaque">奇遇签</span></span>
+              <span class="tube__rim" aria-hidden="true"></span>
+            </button>
+            <button class="btn btn--gold" id="drawBtn" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star4"></use></svg>
+              <span id="drawBtnText">摇一支上上签</span>
+            </button>
+            <p class="fortune-meta">已请出 <strong id="fortuneCount">0</strong> / 6 支签</p>
+          </div>
+
+          <div class="fortune-result reveal">
+            <div class="fortune-card is-empty" id="fortuneCard" aria-live="polite">
+              <span class="fortune-card__wm" aria-hidden="true">签</span>
+              <div class="fortune-card__empty" id="fortuneEmpty">
+                <span class="fortune-card__empty-icon" aria-hidden="true">签</span>
+                <p id="fortuneEmptyText">签筒还静着。<br>今夜的第一支好签，等你来摇。</p>
+              </div>
+              <div class="fortune-card__body" id="fortuneBody" hidden>
+                <div class="fortune-card__head">
+                  <span class="fortune-card__no" id="fortuneNo">第 01 签</span>
+                  <span class="fortune-seal" id="fortuneRank">上上签</span>
+                </div>
+                <h3 id="fortuneTitle">雪夜逢金</h3>
+                <p class="fortune-poem" id="fortunePoem">雪落千山白，今朝好运来。</p>
+                <dl class="fortune-attrs">
+                  <div><dt>宜</dt><dd id="fortuneGood">下本 · 抽卡 · 喝热奶茶</dd></div>
+                  <div><dt class="is-bad">忌</dt><dd id="fortuneBad">犹豫 · 熬夜 · 空着肚子</dd></div>
+                </dl>
+                <p class="fortune-lucky">幸运物 · <span id="fortuneLucky">热奶茶</span></p>
+              </div>
+            </div>
+            <div class="fortune-dots" id="fortuneDots" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 卷三 · 圣诞礼匣 -->
+    <section class="section section--gifts" id="gifts">
+      <svg class="string-lights" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 18 Q 360 112 720 44 T 1440 38" fill="none" stroke="#3d4a46" stroke-width="2"/>
+        <g>
+          <circle class="bulb" style="--d:0s" cx="80" cy="34" r="5" fill="#f6d38f"/>
+          <circle class="bulb" style="--d:.4s" cx="180" cy="54" r="5" fill="#e0604f"/>
+          <circle class="bulb" style="--d:.8s" cx="285" cy="68" r="5" fill="#f6d38f"/>
+          <circle class="bulb" style="--d:.2s" cx="395" cy="76" r="5" fill="#e0604f"/>
+          <circle class="bulb" style="--d:.6s" cx="505" cy="76" r="5" fill="#f6d38f"/>
+          <circle class="bulb" style="--d:1s" cx="615" cy="66" r="5" fill="#e0604f"/>
+          <circle class="bulb" style="--d:.3s" cx="720" cy="46" r="5" fill="#f6d38f"/>
+          <circle class="bulb" style="--d:.7s" cx="830" cy="38" r="5" fill="#e0604f"/>
+          <circle class="bulb" style="--d:.1s" cx="940" cy="34" r="5" fill="#f6d38f"/>
+          <circle class="bulb" style="--d:.5s" cx="1045" cy="34" r="5" fill="#e0604f"/>
+          <circle class="bulb" style="--d:.9s" cx="1150" cy="36" r="5" fill="#f6d38f"/>
+          <circle class="bulb" style="--d:.2s" cx="1260" cy="40" r="5" fill="#e0604f"/>
+          <circle class="bulb" style="--d:.6s" cx="1360" cy="40" r="5" fill="#f6d38f"/>
+        </g>
+      </svg>
+
+      <div class="container">
+        <header class="section-head section-head--center reveal">
+          <p class="chapter chapter--dark"><span>卷三</span> 圣诞礼匣</p>
+          <h2>六只礼匣，<br><span class="nowrap">装满说不出口的</span><span class="nowrap">偏心。</span></h2>
+          <p class="section-lead">每一只都藏着一份可以兑现的小礼物。点开它，再收进你的礼袋。</p>
+        </header>
+
+        <div class="gift-meter reveal" aria-hidden="true">
+          <span>礼匣进度</span>
+          <span class="gift-meter__dots" id="giftMeterDots"></span>
+          <strong>已拆 <span id="giftCount">0</span> / 6</strong>
+        </div>
+
+        <div class="gift-grid" id="giftGrid"></div>
+        <p class="gift-hint" id="giftHint">拆完六只礼匣，最后一封信就会为你打开。</p>
+      </div>
+    </section>
+
+    <!-- 卷四 · 心笺 -->
+    <section class="section section--letter" id="letter">
+      <div class="letter-bg" aria-hidden="true">
+        <span class="letter-bg__moon"></span>
+        <span class="letter-bg__bokeh"></span>
+      </div>
+      <div class="container">
+        <header class="section-head section-head--center reveal">
+          <p class="chapter chapter--dark"><span>卷四</span> 心笺</p>
+          <h2>雪会停，<br><span class="nowrap">但有些话</span><span class="nowrap">想慢慢说给你听。</span></h2>
+        </header>
+
+        <div class="letter-locked reveal" id="letterLocked">
+          <button class="locked-env" id="lockedEnvelope" type="button" aria-label="拆开这封信">
+            <span class="locked-env__base">
+              <span class="locked-env__lines" aria-hidden="true"></span>
+            </span>
+            <span class="locked-env__flap"></span>
+            <span class="locked-env__seal" aria-hidden="true">等</span>
+          </button>
+          <h3>信还封着</h3>
+          <p>拆完六只礼匣，这封信会自己打开。<br>等不及的话，现在就可以拆。</p>
+          <button class="btn btn--ghost-dark" id="unlockDirectBtn" type="button">等不及了，直接拆信</button>
+        </div>
+
+        <article class="letter-paper" id="letterPaper" hidden>
+          <p class="letter-salutation">亲爱的 <span data-bind="to">小玉晗</span>：</p>
+          <div class="letter-body" id="letterBody"></div>
+          <p class="letter-sign">—— <span data-bind="from">小瑾宸</span></p>
+          <p class="letter-date">2026 · 圣诞夜 · 于 <span data-bind="place">汴京</span></p>
+          <span class="letter-seal" aria-hidden="true">安</span>
+        </article>
+
+        <div class="letter-actions" id="letterActions" hidden>
+          <button class="btn btn--gold" id="cardBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-letter"></use></svg>
+            生成专属雪夜贺卡
+          </button>
+          <button class="btn btn--ghost" id="replayBtn" type="button">再启封一次</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__quote">“愿你三冬暖，愿你春不寒；<br>愿你天黑有灯，下雨有伞。”</p>
+    <p class="footer__sub">FOR THE ONE IN THE JIANGHU · 逆水寒手游 · 2026 CHRISTMAS</p>
+    <div class="footer__actions">
+      <button class="footer__link" id="customizeBtnFooter" type="button">为她定制这份惊喜</button>
+      <button class="footer__link" id="replayBtnFooter" type="button">重新体验</button>
+    </div>
+  </footer>
+
+  <!-- 礼券弹窗 -->
+  <dialog class="modal ticket-modal" id="giftModal" aria-labelledby="ticketTitle">
+    <div class="ticket" id="ticket">
+      <button class="modal__close" type="button" data-close-dialog aria-label="关闭礼券">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <p class="ticket__kicker" id="ticketKicker">CHRISTMAS GIFT · No.01</p>
+      <div class="ticket__icon" id="ticketIcon" aria-hidden="true"></div>
+      <h3 id="ticketTitle">冬日暖手礼</h3>
+      <p class="ticket__desc" id="ticketDesc"></p>
+      <div class="ticket__divider" aria-hidden="true"><span>✦</span></div>
+      <div class="ticket__meta"><span>有效期</span><strong id="ticketValid">这个冬天</strong></div>
+      <p class="ticket__note" id="ticketNote"></p>
+      <button class="btn btn--red ticket__claim" id="ticketClaim" type="button">收进礼袋</button>
+    </div>
+  </dialog>
+
+  <!-- 定制面板 -->
+  <div class="drawer" id="customDrawer" aria-hidden="true">
+    <div class="drawer__scrim" data-close-drawer></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <button class="modal__close drawer__close" type="button" data-close-drawer aria-label="关闭定制面板">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <p class="drawer__eyebrow">PERSONALIZE</p>
+      <h2 id="drawerTitle">把这份惊喜，<br>写成你们的样子。</h2>
+      <p class="drawer__desc">填写的称呼、署名与信件只会保存在当前浏览器，不会上传到任何地方。写好后点「复制专属链接」，就能把定制内容一起发给她。</p>
+
+      <form id="customForm" novalidate>
+        <label class="field">
+          <span>她的称呼</span>
+          <input id="fieldTo" name="to" type="text" maxlength="12" autocomplete="off" placeholder="例如：小玉晗">
+        </label>
+        <label class="field">
+          <span>你的署名</span>
+          <input id="fieldFrom" name="from" type="text" maxlength="16" autocomplete="off" placeholder="例如：小瑾宸">
+        </label>
+        <label class="field">
+          <span>江湖地名</span>
+          <input id="fieldPlace" name="place" type="text" maxlength="8" autocomplete="off" placeholder="例如：汴京">
+        </label>
+        <label class="field">
+          <span>信纸正文</span>
+          <textarea id="fieldLetter" name="letter" rows="8" maxlength="520" placeholder="写下你想对她说的话……"></textarea>
+          <span class="field__hint">换行即分段，最多 520 字。称呼与落款会自动配好。</span>
+        </label>
+        <label class="field">
+          <span>贺卡寄语</span>
+          <textarea id="fieldQuote" name="quote" rows="2" maxlength="60" placeholder="例如：愿你三冬暖，春不寒。"></textarea>
+          <span class="field__hint">会印在生成的专属贺卡上，最多 60 字。</span>
+        </label>
+        <div class="drawer__actions">
+          <button class="btn btn--gold" type="submit">保存并装点惊喜</button>
+          <button class="btn btn--ghost-dark" id="copyLinkBtn" type="button">复制专属链接</button>
+          <button class="btn btn--text" id="resetCustom" type="button">恢复默认</button>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <!-- 贺卡弹窗 -->
+  <dialog class="modal card-modal" id="cardModal" aria-labelledby="cardModalTitle">
+    <div class="card-modal__inner">
+      <button class="modal__close card-modal__close" type="button" data-close-dialog aria-label="关闭贺卡预览">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <h3 id="cardModalTitle">你的专属雪夜贺卡</h3>
+      <p class="card-modal__desc">点「保存贺卡」下载图片，手机端也可以长按图片保存。</p>
+      <div class="card-preview">
+        <canvas id="cardCanvas" width="1080" height="1440" role="img" aria-label="专属雪夜圣诞贺卡预览"></canvas>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn--gold" id="downloadCard" type="button">保存贺卡</button>
+        <button class="btn btn--ghost" id="shareCard" type="button">分享贺卡</button>
+      </div>
+      <p class="card-tip">贺卡已带上你写的称呼与寄语</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

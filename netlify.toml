@@ -1,0 +1,8 @@
+[build]
+  publish = "public"
+
+# 站点很小（<200KB），让浏览器每次都回源校验，改版后收礼人能立刻看到新内容
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
